@@ -1,0 +1,1993 @@
+<!DOCTYPE html>
+<html lang="en" class=""><head><script>window.livecodes = window.livecodes || {};</script><title>Wedding2</title><meta name="title" content="Wedding2"><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><style id="__livecodes_styles__">
+:root{
+  --burgundy:#4e1318;
+  --font-script:"My Love","Great Vibes","Alex Brush",cursive;
+  --font-serif:"Cormorant Garamond",serif;
+  --burgundy-2:#6a1d24;
+  --burgundy-3:#7b232b;
+  --beige:#f8f1e5;
+  --beige-2:#f3eadc;
+  --text:#6a4b48;
+  --muted:#9a7a75;
+  --line:#b69188;
+  --gold:#d0a65c;
+  --shadow-lg:0 18px 36px rgba(64,22,26,.18);
+  --shadow-md:0 10px 24px rgba(64,22,26,.12);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  color:var(--text);
+  background:radial-gradient(circle at 50% 14%, #6e1a23 0%, #5d151d 22%, #4e1318 58%, #3b0f14 100%);
+  font-family:var(--font-serif);
+  overflow-x:hidden;
+}
+body.intro-active{background:radial-gradient(circle at 50% 14%, #6e1a23 0%, #5d151d 22%, #4e1318 58%, #3b0f14 100%)}
+a{text-decoration:none;color:inherit}
+button,input,textarea{font:inherit}
+.hidden{display:none !important}
+
+/* floating background hearts */
+.hearts-layer{
+  position:fixed; inset:0; z-index:5; pointer-events:none; overflow:hidden;
+}
+.fall-heart{
+  position:absolute; top:-40px; user-select:none;
+  animation:fallHeart linear forwards;
+  filter:drop-shadow(0 2px 3px rgba(0,0,0,.08));
+  opacity:.72;
+}
+@keyframes fallHeart{
+  from{transform:translateY(-8vh) translateX(0) rotate(0deg);opacity:0}
+  12%{opacity:.72}
+  to{transform:translateY(114vh) translateX(14px) rotate(30deg);opacity:0}
+}
+.burst-heart{
+  position:fixed; z-index:999; pointer-events:none;
+  animation:burst 1.15s ease-out forwards;
+  color:var(--burgundy);
+}
+@keyframes burst{
+  from{transform:translate(0,0) scale(.65);opacity:1}
+  to{transform:translate(var(--x),var(--y)) scale(1.2);opacity:0}
+}
+
+/* controls */
+.music-btn{
+  position:fixed; right:18px; bottom:18px; z-index:110;
+  width:52px; height:52px; border-radius:50%;
+  border:1.4px solid rgba(255,255,255,.23);
+  background:rgba(88,20,28,.52);
+  backdrop-filter:blur(5px);
+  box-shadow:0 8px 16px rgba(48,10,14,.14), inset 0 0 0 1px rgba(255,255,255,.08);
+  display:flex; align-items:center; justify-content:center; gap:3px;
+  padding:12px; cursor:pointer;
+}
+.music-btn span{
+  width:4px; border-radius:99px; background:#fff;
+  animation:musicBar 1.2s infinite ease-in-out;
+}
+.music-btn span:nth-child(1){height:15px}
+.music-btn span:nth-child(2){height:10px; animation-delay:.15s}
+.music-btn span:nth-child(3){height:14px; animation-delay:.32s}
+.music-btn span:nth-child(4){height:7px; animation-delay:.46s}
+.music-btn.paused span{display:none}
+.music-btn.paused::before{
+  content:"▶︎";
+  color:#fff;
+  font-size:18px;
+  line-height:1;
+  margin-left:2px;
+  opacity:.95;
+}
+.music-btn:not(.paused)::before{content:""}
+@keyframes musicBar{50%{transform:scaleY(.5)}}
+
+/* intro */
+.intro-screen{
+  min-height:100vh;
+  display:flex; align-items:center; justify-content:center;
+  padding:36px 24px;
+  background:radial-gradient(circle at 50% 26%, #6b1a24 0%, #5f1620 24%, #4e1318 60%, #390d12 100%);
+}
+.intro-card{
+  position:relative; overflow:hidden;
+  width:min(520px,64vw); min-height:500px;
+  border-radius:10px;
+  background:var(--beige) url("assets/paper-texture.jpg") center/cover no-repeat;
+  box-shadow:0 14px 34px rgba(0,0,0,.20);
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  text-align:center; padding:34px 20px 30px;
+}
+.intro-flower{
+  position:absolute; width:88px; pointer-events:none;
+  filter:drop-shadow(0 5px 10px rgba(64,22,26,.10));
+  animation:floatFlower 8.5s ease-in-out infinite;
+}
+.intro-flower-tl{top:-4px; left:-4px}
+.intro-flower-br{bottom:-6px; right:-6px; transform:rotate(180deg)}
+@keyframes floatFlower{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-2px)}
+}
+.intro-flower-br{animation-name:floatFlowerRot}
+@keyframes floatFlowerRot{
+  0%,100%{transform:rotate(180deg) translateY(0)}
+  50%{transform:rotate(180deg) translateY(-2px)}
+}
+.seal-heart{
+  width:50px; height:50px; border-radius:50%;
+  background:linear-gradient(180deg, #631922, #4a1017);
+  box-shadow:0 7px 14px rgba(78,19,24,.16);
+  display:grid; place-items:center; margin-bottom:16px;
+}
+.seal-heart svg{width:22px; height:22px; display:block}
+.intro-names{
+  margin:0;
+  color:var(--burgundy);
+  font-family:var(--font-script);
+  font-weight:500; line-height:1;
+  display:flex; flex-direction:column; align-items:center;
+}
+.intro-names span{font-size:clamp(34px,3.9vw,46px)}
+.intro-names b{font-size:24px; color:#9d7d79; margin:4px 0 2px; font-weight:500}
+.intro-ornament{
+  position:relative; width:102px; height:20px; margin:10px 0 8px;
+}
+.intro-ornament:before,
+.intro-ornament:after{
+  content:""; position:absolute; top:50%; width:39px; height:1px;
+  background:#ad8d86;
+}
+.intro-ornament:before{left:0}
+.intro-ornament:after{right:0}
+.intro-ornament span{color:#ad8d86; font-size:15px}
+.intro-date,.intro-copy{
+  margin:4px 0;
+  color:#8e6a66;
+  font-family:var(--font-serif);
+  font-size:clamp(17px,1.4vw,20px);
+}
+.glossy-btn{
+  position:relative; overflow:hidden;
+}
+.open-btn{
+  margin-top:14px;
+  background:linear-gradient(180deg, #791a23, #60151d 64%, #511218);
+  color:#fff; border:0; cursor:pointer;
+  min-width:110px; padding:11px 28px;
+  border-radius:999px;
+  font-size:18px;
+  font-family:var(--font-serif);
+  box-shadow:0 8px 15px rgba(78,19,24,.18);
+  animation:btnPulse 4.1s ease-in-out infinite;
+}
+.glossy-btn:before{
+  content:"";
+  position:absolute; top:0; left:-130%;
+  width:44%; height:100%;
+  background:linear-gradient(105deg, transparent 0%, rgba(255,255,255,.05) 35%, rgba(255,255,255,.52) 50%, rgba(255,255,255,.08) 65%, transparent 100%);
+  transform:skewX(-22deg);
+  animation:gloss 4.5s infinite;
+}
+@keyframes gloss{
+  0%{left:-130%}
+  45%,100%{left:140%}
+}
+@keyframes btnPulse{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.012)}
+}
+
+/* main shell */
+.shell{
+  width:min(980px, calc(100% - 40px));
+  margin:0 auto 18px;
+  background:var(--beige) url("assets/paper-texture.jpg") center top/cover repeat;
+  position:relative;
+  min-height:100vh;
+  box-shadow:0 0 0 1px rgba(78,19,24,.05), 0 10px 24px rgba(46,11,16,.08);
+}
+.shell:before{
+  content:"";
+  position:absolute; inset:0;
+  background:
+    url("assets/classic-building.png") center 355px / 84% auto no-repeat,
+    url("assets/classic-building.png") center calc(100% - 400px) / 88% auto no-repeat;
+  opacity:.06;
+  pointer-events:none;
+}
+.section{position:relative; z-index:2}
+.section-inner{
+  width:min(860px, calc(100% - 36px));
+  margin:0 auto;
+  padding:42px 0;
+}
+.reveal{opacity:0; transform:translateY(20px); transition:.72s ease}
+.reveal.visible{opacity:1; transform:none}
+.eyebrow{
+  margin:0 0 18px;
+  text-align:center;
+  color:var(--burgundy);
+  font-family:var(--font-serif);
+  font-size:20px;
+  letter-spacing:.22em;
+  font-weight:600;
+}
+
+/* photo showcase */
+.save-date{padding-top:20px}
+.photo-showcase{
+  position:relative;
+  min-height:560px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.showcase-photo{
+  position:relative;
+  z-index:3;
+  transform:rotate(-6deg);
+  filter:drop-shadow(0 16px 22px rgba(78,19,24,.12));
+  animation:photoFloat 7s ease-in-out infinite;
+}
+.photo-mat{
+  width:min(290px,56vw);
+  padding:14px;
+  background:rgba(255,255,255,.92);
+  box-shadow:0 10px 24px rgba(53,18,22,.14), inset 0 0 0 1px rgba(78,19,24,.05);
+}
+.photo-mat img{
+  display:block;
+  width:100%;
+  aspect-ratio:2 / 3;
+  object-fit:cover;
+  object-position:center 46%;
+}
+.showcase-flower{
+  position:absolute;
+  z-index:2;
+  pointer-events:none;
+  filter:drop-shadow(0 10px 14px rgba(78,19,24,.10));
+}
+.showcase-flower-left{
+  width:170px;
+  left:19%;
+  top:180px;
+  animation:flowerFloatLeft 7.4s ease-in-out infinite;
+}
+.showcase-flower-right{
+  width:145px;
+  right:18%;
+  top:190px;
+  animation:flowerFloatRight 7.8s ease-in-out infinite;
+}
+@keyframes photoFloat{
+  0%,100%{transform:rotate(-6deg) translateY(0)}
+  50%{transform:rotate(-4.5deg) translateY(-6px)}
+}
+@keyframes flowerFloatLeft{
+  0%,100%{transform:translateY(0) rotate(-4deg)}
+  50%{transform:translateY(-5px) rotate(-2deg)}
+}
+@keyframes flowerFloatRight{
+  0%,100%{transform:translateY(0) rotate(5deg)}
+  50%{transform:translateY(-5px) rotate(3deg)}
+}
+
+/* hero names */
+.hero-area{
+  position:relative;
+  min-height:220px;
+  display:flex; align-items:center; justify-content:center;
+}
+.building{
+  position:absolute; left:50%; bottom:-10px; transform:translateX(-50%);
+  width:92%; max-width:760px;
+  opacity:.12; pointer-events:none;
+}
+.hero-names{
+  position:relative; z-index:2;
+  margin:0;
+  color:var(--burgundy);
+  text-align:center;
+  font-family:var(--font-script);
+  font-weight:500;
+  line-height:.98;
+  display:flex; flex-direction:column;
+}
+.hero-names span{font-size:clamp(58px, 7vw, 96px)}
+.hero-names b{font-size:46px; font-weight:400; color:#bea29d; margin:6px 0}
+
+/* red cards */
+.paper-red-card{
+  position:relative;
+  background:linear-gradient(180deg, #4e1318 0%, #5b171d 55%, #4b1117 100%);
+  color:#f7eee5;
+  border-radius:12px;
+  box-shadow:var(--shadow-lg);
+  padding:40px 34px;
+  text-align:center;
+  overflow:visible;
+  margin:0 auto;
+}
+.paper-red-card:before{
+  content:""; position:absolute; inset:0; border-radius:12px;
+  background:url("assets/paper-texture.jpg") center/cover no-repeat;
+  opacity:.08; pointer-events:none;
+}
+.paper-red-card h3{
+  position:relative; z-index:2;
+  margin:0 0 22px;
+  font-family:var(--font-serif);
+  font-size:27px; font-weight:700;
+  letter-spacing:.02em;
+  line-height:1.2;
+}
+.card-flower{
+  position:absolute; z-index:3; pointer-events:none;
+  filter:drop-shadow(0 10px 16px rgba(44,10,13,.16));
+  animation:floatFlower 5.8s ease-in-out infinite;
+}
+.card-flower-right{width:260px; right:-52px; bottom:-18px; top:auto}
+.card-flower-left{width:220px; left:-70px; top:110px}
+
+.ceremony-card{
+  width:min(640px, 100%);
+  margin:0 auto;
+  min-height:560px;
+  padding:44px 54px 42px;
+  border-radius:18px;
+  box-shadow:0 16px 28px rgba(64,22,26,.16);
+}
+.ceremony-card h3{
+  margin:0 auto 26px;
+  font-size:27px;
+  letter-spacing:.02em;
+  max-width:420px;
+}
+.ceremony-card .card-flower-right{
+  width:205px;
+  right:-44px;
+  bottom:-34px;
+  top:auto !important;
+}
+.parents-row{
+  position:relative; z-index:2;
+  width:min(410px,100%);
+  margin:0 auto 30px;
+  display:grid; grid-template-columns:1fr auto 1fr;
+  gap:18px; align-items:center;
+}
+.parents-row small{
+  display:block;
+  color:#dfcbc1;
+  font-size:15px;
+  line-height:1.5;
+}
+.parents-row strong{
+  display:block;
+  margin-top:8px;
+  font-size:16px; font-weight:600;
+  line-height:1.4;
+  white-space:nowrap;
+}
+.divider-v{
+  width:1px; height:56px;
+  background:rgba(255,255,255,.30);
+}
+.announce{
+  position:relative; z-index:2;
+  max-width:430px;
+  margin:20px auto 30px;
+  font-family:var(--font-serif);
+  font-size:19px; line-height:1.85; font-weight:600;
+}
+.couple-stack{
+  position:relative; z-index:2;
+  max-width:360px;
+  margin:0 auto;
+  text-align:center;
+}
+.couple-stack strong{
+  display:block;
+  font-family:var(--font-script);
+  font-size:58px; font-weight:500;
+  line-height:1.06;
+  text-align:center;
+}
+.couple-stack small{
+  display:block;
+  color:#d8bdb2;
+  margin-top:6px;
+  letter-spacing:.18em;
+  font-size:12px;
+}
+.couple-stack b{
+  display:block;
+  margin:14px 0 12px;
+  font-family:var(--font-serif);
+  font-size:34px; font-weight:500;
+  color:#eadfd4;
+}
+
+/* standalone dress code card before RSVP */
+.simple-ceremony-card{
+  min-height:430px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+
+/* reception */
+.reception-card{
+  width:min(640px,100%);
+  min-height:760px;
+  padding:40px 28px 34px;
+  margin:0 auto;
+}
+.reception-card .card-flower-left{
+  width:210px;
+  left:-56px;
+  top:96px;
+}
+.reception-card h4{
+  position:relative; z-index:2;
+  margin:0 auto 22px;
+  font-family:var(--font-serif);
+  font-size:22px;
+  line-height:1.65;
+  max-width:500px;
+}
+.reception-meta{
+  position:relative; z-index:2;
+  display:flex; justify-content:center; gap:34px;
+  color:#ead6ca;
+  font-size:18px;
+  letter-spacing:.02em;
+  font-weight:700;
+  margin-bottom:4px;
+}
+.date-block{
+  position:relative; z-index:2;
+  display:flex; align-items:center; justify-content:center;
+  margin:26px 0 28px;
+}
+.date-day{
+  font-family:var(--font-serif);
+  font-size:68px; line-height:.95; font-weight:700;
+}
+.date-side{
+  margin-inline-start:18px; padding-inline-start:18px;
+  border-inline-start:1px solid rgba(255,255,255,.34);
+  display:flex; flex-direction:column; align-items:flex-start;
+  gap:8px;
+  font-size:25px;
+  line-height:1.24;
+  font-weight:600;
+}
+.countdown{position:relative; z-index:2; margin-bottom:22px;}
+.countdown p{
+  margin:8px 0 14px;
+  font-size:19px;
+}
+
+.calendar-card{
+  position:relative; z-index:2;
+  width:min(300px, 100%);
+  margin:0 auto;
+  padding:16px 14px 12px;
+  background:var(--beige);
+  color:var(--text);
+  border-radius:12px;
+  box-shadow:0 10px 16px rgba(0,0,0,.09);
+}
+.calendar-title{
+  margin-bottom:10px;
+  text-align:center;
+  font-family:"Alex Brush","Cormorant Garamond",serif;
+  font-size:24px;
+  line-height:1.1;
+  color:#8e6a66;
+}
+.calendar-grid{
+  display:grid;
+  grid-template-columns:repeat(7, 1fr);
+  gap:5px;
+  text-align:center;
+}
+.calendar-grid div{
+  min-height:26px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:13px;
+  color:#6a4b48;
+}
+.calendar-grid .weekday{
+  color:#9d7f79;
+  font-size:11px;
+  border-bottom:1px solid rgba(78,19,24,.18);
+  padding-bottom:9px;
+  margin-bottom:3px;
+}
+.calendar-grid .selected{
+  position:relative;
+  color:#fff;
+  font-weight:700;
+  width:28px; height:24px;
+  margin:0 auto;
+  z-index:1;
+}
+.calendar-grid .selected::before,
+.calendar-grid .selected::after{
+  content:"";
+  position:absolute;
+  width:14px; height:22px;
+  background:var(--burgundy);
+  border-radius:14px 14px 0 0;
+  top:1px;
+  z-index:-1;
+}
+.calendar-grid .selected::before{left:14px; transform:rotate(-45deg); transform-origin:0 100%;}
+.calendar-grid .selected::after{left:0; transform:rotate(45deg); transform-origin:100% 100%;}
+
+.calendar-grid .selected{
+  transform-origin:center center;
+  animation:calendarHeartPulse 1.45s ease-in-out infinite;
+  will-change:transform;
+}
+@keyframes calendarHeartPulse{
+  0%,100%{transform:scale(1); filter:drop-shadow(0 2px 2px rgba(78,19,24,.12));}
+  50%{transform:scale(1.16); filter:drop-shadow(0 5px 7px rgba(78,19,24,.24));}
+}
+
+.calendar-link{
+  position:relative; z-index:2;
+  display:inline-block;
+  margin-top:16px;
+  color:#f7e8d7;
+  text-decoration:underline;
+  font-size:18px;
+}
+
+/* venue */
+.venue-wrap{
+  width:min(640px,100%);
+  margin:0 auto;
+  text-align:center;
+}
+.venue-title{
+  margin:0 0 8px;
+  color:var(--burgundy);
+  font-family:var(--font-serif);
+  font-size:27px;
+  line-height:1.2;
+}
+.venue-name{
+  margin:0 0 18px;
+  color:#8d6d68;
+  font-size:20px;
+}
+.map-box{
+  width:min(640px,100%);
+  height:400px;
+  margin:0 auto;
+  border-radius:14px;
+  overflow:hidden;
+  box-shadow:var(--shadow-lg);
+  background:#eee;
+}
+.map-box iframe{
+  display:block;
+  width:100%;
+  height:100%;
+  border:0;
+}
+.map-actions{
+  display:flex; justify-content:center; gap:12px; flex-wrap:wrap;
+  margin-top:16px;
+}
+.map-btn{
+  display:inline-flex; align-items:center; justify-content:center;
+  min-width:160px;
+  border-radius:999px; padding:12px 20px;
+  box-shadow:var(--shadow-md);
+}
+.map-btn.primary{
+  background:linear-gradient(180deg, #771822, #5c141b 65%, #4e1318);
+  color:#fff;
+}
+.map-btn.secondary{
+  background:rgba(255,255,255,.78);
+  color:var(--burgundy);
+  border:1px solid rgba(78,19,24,.14);
+}
+
+/* guestbook */
+.guestbook-card{
+  position:relative;
+  width:min(640px, 100%);
+  margin:0 auto;
+  border-radius:16px;
+  background:var(--beige) url("assets/paper-texture.jpg") center/cover no-repeat;
+  box-shadow:var(--shadow-lg);
+  padding:40px 34px 28px;
+}
+.guestbook-card h3{
+  margin:0 0 24px;
+  text-align:center;
+  color:var(--burgundy);
+  font-family:var(--font-serif);
+  font-size:27px;
+  line-height:1.2;
+}
+.guestbook-flower{
+  position:absolute;
+  width:210px;
+  left:-78px; bottom:-56px;
+  filter:drop-shadow(0 10px 16px rgba(64,22,26,.14));
+  animation:floatFlower 5.5s ease-in-out infinite;
+}
+.guest-form{position:relative; z-index:2}
+.guest-form input,
+.guest-form select,
+.guest-form textarea{
+  width:100%;
+  border:1.5px solid rgba(78,19,24,.58);
+  border-radius:16px;
+  background:rgba(255,255,255,.12);
+  color:var(--text);
+  padding:16px 18px;
+  font-size:22px;
+  outline:none;
+  transition:.25s ease;
+}
+.guest-form input::placeholder,
+.guest-form textarea::placeholder{color:#a17f7b}
+.guest-form input:focus,
+.guest-form select:focus,
+.guest-form textarea:focus{
+  border-color:var(--burgundy);
+  box-shadow:0 0 0 4px rgba(78,19,24,.05);
+}
+.guest-form select{
+  appearance:none;
+  background:rgba(255,255,255,.22) linear-gradient(45deg,transparent 50%,var(--burgundy) 50%) calc(100% - 20px) calc(50% - 2px)/6px 6px no-repeat;
+  cursor:pointer;
+}
+
+.guest-form textarea{
+  min-height:160px;
+  resize:vertical;
+  margin-top:16px;
+}
+.guest-actions{
+  margin-top:18px;
+  display:flex; align-items:center; justify-content:flex-end; gap:14px; flex-wrap:wrap;
+}
+
+.guest-actions button{
+  border:0; cursor:pointer;
+  min-width:156px;
+  border-radius:999px;
+  padding:11px 18px;
+  color:#fff;
+  background:linear-gradient(180deg, #771822, #5c141b 65%, #4e1318);
+  box-shadow:var(--shadow-md);
+  font-family:var(--font-serif);
+  font-size:20px;
+}
+.guest-empty{
+  margin:20px 0 0;
+  text-align:center;
+  color:#8b6a66;
+  font-size:21px;
+}
+.guest-empty:empty{display:none}
+
+.guest-empty.error{color:#9c2730}
+.guest-actions button:disabled{opacity:.62; cursor:wait}
+.guest-note{
+  margin:16px auto 0;
+  text-align:center;
+  color:#7a5b57;
+  font-size:18px;
+  line-height:1.6;
+  max-width:440px;
+}
+
+/* share invitation */
+.share-card{
+  position:relative;
+  width:min(640px,100%);
+  min-height:330px;
+  margin:0 auto;
+  padding:48px 44px 42px;
+  border-radius:18px;
+  overflow:hidden;
+  color:#f8eee6;
+  text-align:center;
+  background:linear-gradient(155deg,#6b1a23 0%,#4e1318 58%,#3f0e14 100%);
+  box-shadow:var(--shadow-lg);
+}
+.share-card:before{
+  content:"";
+  position:absolute; inset:0;
+  background:url("assets/paper-texture.jpg") center/cover no-repeat;
+  opacity:.08;
+  pointer-events:none;
+}
+.share-content{position:relative;z-index:2}
+.share-flower{
+  position:absolute;
+  z-index:1;
+  width:205px;
+  right:-70px;
+  bottom:-72px;
+  transform:rotate(-8deg);
+  filter:drop-shadow(0 10px 16px rgba(30,5,8,.22));
+  pointer-events:none;
+}
+.share-script{
+  margin:0 0 2px;
+  color:#e9c9ae;
+  font-family:var(--font-script);
+  font-size:42px;
+  line-height:1;
+}
+.share-card h3{
+  margin:0 0 8px;
+  font-size:26px;
+  letter-spacing:.08em;
+  font-weight:600;
+}
+.share-copy{
+  margin:0 auto 26px;
+  color:#e7d3c8;
+  font-size:18px;
+}
+.share-buttons{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
+  width:min(520px,100%);
+  margin:0 auto;
+}
+.share-btn{
+  min-width:0;
+  min-height:92px;
+  padding:14px 8px 12px;
+  border:1px solid rgba(248,238,230,.38);
+  border-radius:14px;
+  color:#fff8f0;
+  background:rgba(255,255,255,.08);
+  backdrop-filter:blur(3px);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  cursor:pointer;
+  transition:transform .22s ease,background .22s ease,border-color .22s ease;
+  font-family:var(--font-serif);
+  font-size:15px;
+}
+.share-btn:hover{
+  transform:translateY(-3px);
+  background:rgba(255,255,255,.15);
+  border-color:rgba(248,238,230,.72);
+}
+.share-btn svg{width:27px;height:27px;fill:currentColor}
+.share-status{
+  min-height:20px;
+  margin:14px 0 0;
+  color:#e9c9ae;
+  font-size:15px;
+}
+
+.footer{
+  padding:8px 20px 28px;
+  text-align:center;
+  color:#8d726e;
+  position:relative; z-index:2;
+}
+.footer p{
+  margin:0 0 8px;
+  font-size:18px;
+}
+.footer a{
+  color:var(--burgundy);
+  font-weight:700;
+}
+.marvo-greeting{
+  color:var(--burgundy);
+  font-family:var(--font-serif);
+  font-weight:700;
+  direction:ltr;
+}
+.marvo-socials{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  margin:14px auto 10px;
+}
+.marvo-socials a{
+  width:44px;
+  height:44px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:50%;
+  color:#fff;
+  background:linear-gradient(180deg,#771822,#4e1318);
+  box-shadow:0 7px 14px rgba(78,19,24,.18);
+  transition:transform .2s ease,box-shadow .2s ease;
+}
+.marvo-socials a:hover{transform:translateY(-2px);box-shadow:0 10px 18px rgba(78,19,24,.24)}
+.marvo-socials svg{width:23px;height:23px;fill:currentColor}
+.marvo-phone{display:inline-block;direction:ltr;font-size:18px}
+
+@supports (-webkit-touch-callout:none){
+  body{min-height:-webkit-fill-available}
+  .intro-screen{min-height:100svh;min-height:-webkit-fill-available}
+  input,select,textarea{font-size:16px!important}
+}
+
+/* mobile */
+@media (max-width: 780px){
+  
+  .music-btn{right:12px; bottom:12px}
+  .intro-card{width:min(92vw, 360px); min-height:395px; padding:28px 16px 24px}
+  .intro-flower{width:72px}
+  .intro-flower-tl{top:-6px; left:-6px}
+  .intro-flower-br{bottom:-8px; right:-8px}
+  .open-btn{font-size:18px; min-width:110px}
+  .section-inner{width:min(92%,860px); padding:28px 0}
+  .photo-showcase{min-height:450px}
+  .photo-mat{width:min(250px,68vw)}
+  .showcase-flower-left{width:130px; left:9%; top:165px}
+  .showcase-flower-right{width:115px; right:8%; top:182px}
+  
+  
+  .hero-names span{font-size:50px}
+  .hero-names b{font-size:40px}
+  .paper-red-card{padding:34px 20px}
+  .ceremony-card{width:min(560px,100%); min-height:auto; padding:34px 30px 78px}
+  
+  
+  
+  
+  
+  
+  .ceremony-card .card-flower-right{width:148px; right:-26px; bottom:-8px; top:auto}
+  .card-flower-left{width:170px; left:-68px; top:160px}
+  .parents-row{grid-template-columns:1fr auto 1fr; width:min(360px,100%); gap:12px}
+  .divider-v{height:48px}
+  .parents-row small{font-size:14px}
+  .parents-row strong{font-size:13px}
+  .announce{font-size:18px}
+  .couple-stack strong{font-size:42px}
+  .couple-stack b{font-size:28px}
+  .couple-stack small{font-size:11px}
+  .reception-card{width:min(560px,100%); min-height:auto; padding:32px 18px 26px}
+  .reception-card .card-flower-left{width:156px; left:-36px; top:116px}
+  .reception-meta{gap:14px; flex-wrap:wrap; font-size:15px}
+  .date-day{font-size:52px}
+  .date-side{font-size:19px}
+  .calendar-card{width:min(300px,100%)}
+  
+  .map-box{height:320px}
+  .guestbook-card{width:min(560px,100%); padding:34px 20px 26px}
+  
+  .guestbook-flower{width:148px; left:-52px; bottom:-36px}
+  .guest-actions{justify-content:flex-end}
+  .share-card{padding:40px 24px 100px}
+  .share-flower{width:175px;right:-50px;bottom:-56px}
+  .share-buttons{grid-template-columns:repeat(2,1fr);max-width:360px}
+  .share-btn{min-height:82px}
+}
+
+@media (max-width:520px){
+  .photo-showcase{min-height:360px}
+  .photo-mat{width:min(218px,72vw); padding:10px}
+  .showcase-photo{transform:rotate(-4deg)}
+  .showcase-flower-left{width:92px; left:5%; top:134px}
+  .showcase-flower-right{width:84px; right:5%; top:146px}
+  .ceremony-card{padding:30px 24px 88px}
+  .ceremony-card h3{font-size:22px}
+  .ceremony-card .card-flower-right{width:122px; right:-18px; bottom:-4px; top:auto}
+  .parents-row{width:min(290px,100%); gap:10px}
+  .parents-row small{font-size:13px}
+  .parents-row strong{font-size:12px}
+  .divider-v{height:38px}
+  .announce{font-size:16px; margin:14px 0 16px}
+  .couple-stack strong{font-size:36px}
+  .couple-stack b{font-size:24px}
+  
+  
+  .reception-card{padding:28px 16px 24px}
+  .reception-card h4{font-size:19px}
+  .reception-card .card-flower-left{width:126px; left:-24px; top:136px}
+  .calendar-card{width:min(270px,100%); padding:14px 12px 12px}
+  .calendar-title{font-size:24px}
+  .calendar-grid div{font-size:12px; min-height:24px}
+  .countdown p{font-size:17px}
+  
+  
+}
+
+/* envelope refinement - english version */
+.save-date .eyebrow{margin-bottom:22px; font-size:18px; letter-spacing:.20em;}
+
+.hero-area{min-height:170px;}
+.building-top{opacity:.10; width:86%;}
+.hero-names{margin-top:8px;}
+
+/* additional clean typography */
+.intro-names span,.hero-names span{letter-spacing:.01em;}
+.intro-names span,.hero-names span,.couple-stack strong{text-transform:capitalize;}
+.intro-names b,.hero-names b{font-family:var(--font-serif);}
+.ceremony-card h3,.reception-card h3,.guestbook-card h3,.venue-title,.eyebrow{font-family:var(--font-serif);}
+
+@media (max-width:520px){
+  .paper-red-card h3,.guestbook-card h3,.venue-title{font-size:22px;}
+  
+  .guest-actions button{min-width:140px; font-size:18px; padding:10px 16px;}
+}
+
+/* final mobile ceremony flower placement */
+@media (max-width:780px){
+  .ceremony-card{padding-bottom:112px !important;}
+  .ceremony-card .card-flower.card-flower-right{
+    width:154px !important;
+    right:-24px !important;
+    bottom:-18px !important;
+    top:auto !important;
+    z-index:4;
+  }
+}
+@media (max-width:520px){
+  .ceremony-card{padding-bottom:104px !important;}
+  .ceremony-card .card-flower.card-flower-right{
+    width:132px !important;
+    right:-18px !important;
+    bottom:-14px !important;
+    top:auto !important;
+  }
+}
+
+/* Device compatibility refinements; retain original layout and colours. */
+.intro-screen{min-height:100svh}
+.music-btn{bottom:calc(18px + env(safe-area-inset-bottom, 0px));-webkit-backdrop-filter:blur(5px)}
+.share-btn{-webkit-backdrop-filter:blur(3px)}
+.marvo-socials a[aria-label="Marvo website"] svg{fill:none}
+.apple-calendar{margin-inline-start:18px}
+.parents-row>div{min-width:0}
+.parents-row strong{white-space:normal}
+
+/* Keep the floral ornament in a dedicated space below the calendar links. */
+.reception-card{padding-bottom:170px}
+.reception-card .card-flower-left{
+  top:auto;
+  bottom:-28px;
+  left:auto;
+  right:-28px;
+  width:120px;
+}
+@media(max-width:780px){
+  .reception-card{padding-bottom:136px}
+  .reception-card .card-flower-left{width:94px;right:-18px;bottom:-22px;top:auto;left:auto}
+}
+
+/* Requested bilingual layout, compact brand links, gallery and visible wishes. */
+
+.marvo-socials{gap:9px}
+.marvo-socials a{width:34px;height:34px}
+.marvo-socials svg{width:18px;height:18px}
+.memories-card{width:min(640px,100%);margin:auto;padding:32px 16px 26px;border:1px solid rgba(176,142,83,.3);border-radius:22px;background:rgba(255,255,255,.68);box-shadow:var(--shadow-md);text-align:center;overflow:hidden}
+.memories-card h3{color:var(--burgundy);font:400 38px var(--font-script);margin:0 0 14px}
+.memories-card>p{font-size:18px;line-height:1.8;color:var(--muted);margin:0 0 24px}
+.photo-slider{position:relative;height:clamp(300px,94vw,475px);width:100%;perspective:1000px;overflow:hidden;touch-action:pan-y;outline-offset:3px}
+.memory-slide{position:absolute;top:0;left:50%;width:70%;height:100%;object-fit:cover;object-position:center;border-radius:20px;border:1px solid rgba(255,255,255,.8);transform:translateX(-50%) scale(.82);opacity:0;transition:transform .7s ease,opacity .7s ease;box-shadow:0 12px 22px rgba(67,27,23,.18);pointer-events:none}
+.memory-slide.is-current{transform:translateX(-50%) scale(1);opacity:1;z-index:3}
+.memory-slide.is-prev{transform:translateX(-116%) scale(.88) rotateY(12deg);opacity:.78;z-index:2}
+.memory-slide.is-next{transform:translateX(16%) scale(.88) rotateY(-12deg);opacity:.78;z-index:2}
+.slider-controls{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:22px}
+.slider-controls>button{width:40px;height:40px;border:1px solid #dfd0ad;border-radius:50%;background:#fffcf6;color:var(--burgundy);font:700 23px Arial,sans-serif;cursor:pointer}
+.slide-dots{display:flex;align-items:center;gap:8px}
+.slide-dots button{border:0;border-radius:999px;width:9px;height:9px;padding:0;background:#dfcfaa;cursor:pointer;position:relative}
+.slide-dots button:before{content:"";position:absolute;inset:-9px -5px}
+.slide-dots button.active{width:24px;background:var(--burgundy)}
+.wishes-heading{position:relative;z-index:2;margin-top:32px;padding-top:24px;border-top:1px solid #decbb4;text-align:center}
+.wishes-heading h3{margin-bottom:10px}
+.wishes-heading p{color:var(--muted);font-size:17px;line-height:1.9}
+.guest-list{position:relative;z-index:2;display:grid;gap:12px;margin-top:20px;max-height:480px;overflow:auto;overscroll-behavior:contain;padding:2px}
+.wish-item{padding:17px;border-radius:14px;border:1px solid #dfd0be;background:rgba(255,255,255,.65);text-align:start;overflow-wrap:anywhere}
+.wish-item strong{display:block;color:var(--burgundy);font-size:18px}
+.wish-item p{white-space:pre-wrap;margin:8px 0 0;line-height:1.8;font-size:17px}
+.wishes-more{display:block;margin:20px auto 0;border:1px solid var(--line);border-radius:25px;padding:10px 20px;background:transparent;color:var(--burgundy);cursor:pointer}
+.wishes-more[hidden]{display:none}
+.date-block{direction:ltr}
+.calendar-grid{direction:ltr}
+.guest-form input,.guest-form textarea{direction:inherit}
+.guest-actions{justify-content:flex-start}
+html[lang="ar"]{--font-serif:"Cairo",Tahoma,Arial,sans-serif;--font-script:"Amiri","Times New Roman",serif}
+html[lang="ar"] .intro-names,html[lang="ar"] .hero-names,html[lang="ar"] .couple-stack strong{line-height:1.5}
+html[lang="ar"] .intro-names span,html[lang="ar"] .hero-names span{letter-spacing:0}
+html[lang="ar"] .hero-names b{line-height:1;margin:0}
+html[lang="ar"] .intro-copy,html[lang="ar"] .eyebrow,html[lang="ar"] .announce{letter-spacing:0}
+html[lang="ar"] .marvo-greeting{direction:rtl}
+html[lang="ar"] .parents-row strong{font-size:16px;line-height:1.8}
+html[lang="ar"] .parents-row small{font-size:13px}
+
+html[lang="ar"] .guest-form select{background-position:18px 50%;padding-left:35px;padding-right:18px}
+button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
+button:active,.map-btn:active,.share-btn:active{transform:scale(.96)}
+button:focus-visible,a:focus-visible{outline:2px solid #c19c68;outline-offset:4px}
+input,select,textarea{font-size:max(16px,1em)}
+@media(max-width:520px){
+  .memories-card{padding:26px 10px 22px}
+  .memories-card h3{font-size:31px}
+  .memories-card>p{font-size:14px}
+  .slider-controls{gap:10px}
+  .slider-controls>button{width:36px;height:36px}
+  html[lang="ar"] .parents-row strong{font-size:13px}
+  html[lang="ar"] .intro-names span{font-size:36px}
+  
+  html[lang="ar"] .guestbook-card h3{font-size:22px}
+  .photo-slider{height:350px}
+}
+@media(prefers-reduced-motion:reduce){.memory-slide{transition:none}}
+
+/* Requested corrections: fixed centred canvas, Arabic date and display font. */
+@font-face{
+  font-family:"1Lionsys Reqa";
+  src:url("assets/1LionsysReqa-Regular.woff2") format("woff2");
+  font-style:normal;
+  font-weight:400;
+  font-display:swap;
+}
+html,body{width:100%;max-width:100%;overflow-x:hidden;overscroll-behavior-x:none}
+@supports(overflow:clip){html,body{overflow-x:clip}}
+.shell{width:min(980px,calc(100% - 24px));max-width:100%;margin-inline:auto;overflow:hidden;display:flow-root}
+.section,.section-inner{min-width:0;max-width:100%}
+.paper-red-card,.guestbook-card,.share-card,.memories-card,.venue-wrap{min-width:0;max-width:100%;margin-inline:auto}
+.paper-red-card{overflow:hidden}
+.date-block{direction:ltr}
+html[lang="ar"] .date-block{direction:rtl}
+html[lang="ar"] .date-side{text-align:right;align-items:flex-start}
+.intro-names,.hero-names{flex-direction:row;justify-content:center;align-items:center;gap:12px;max-width:100%;white-space:nowrap}
+.intro-names b,.hero-names b{margin:0;flex-shrink:0}
+.intro-names span{font-size:clamp(28px,7vw,42px)}
+.hero-names span{font-size:clamp(36px,8vw,68px)}
+.hero-names b{font-size:30px}
+html[lang="ar"]{--font-script:"1Lionsys Reqa","Amiri","Times New Roman",serif}
+html[lang="ar"] .intro-names span{font-size:clamp(38px,10vw,52px)}
+html[lang="ar"] .hero-names span{font-size:clamp(44px,11vw,70px)}
+html[lang="ar"] .memories-card h3,
+html[lang="ar"] .wishes-heading h3,
+html[lang="ar"] .venue-title,
+html[lang="ar"] .share-script,
+html[lang="ar"] .eyebrow{font-family:var(--font-script);font-weight:400;line-height:1.6}
+html[lang="ar"] .memories-card h3{font-size:40px}
+html[lang="ar"] .wishes-heading h3,html[lang="ar"] .venue-title{font-size:34px}
+html[lang="ar"] .eyebrow{font-size:30px;letter-spacing:0}
+html[lang="ar"] .parents-row strong{font-family:var(--font-script);font-weight:400;font-size:25px;line-height:1.8}
+.seal-heart{animation:sealHeartBeat 1.45s ease-in-out infinite;transform-origin:center}
+.seal-heart svg{animation:sealHeartBeat 1.45s ease-in-out infinite;transform-origin:center}
+@keyframes sealHeartBeat{
+  0%,100%{transform:scale(1)}
+  16%{transform:scale(1.12)}
+  30%{transform:scale(1)}
+  44%{transform:scale(1.08)}
+  65%{transform:scale(1)}
+}
+/* Each flower stays inside a reserved space rather than overlapping copy. */
+.guestbook-card{padding-bottom:120px;overflow:hidden}
+.guestbook-flower{width:88px;left:10px;bottom:8px;pointer-events:none}
+.ceremony-card{padding-bottom:132px!important}
+.ceremony-card .card-flower.card-flower-right{width:96px!important;right:10px!important;bottom:8px!important;top:auto!important}
+.reception-card{padding-bottom:122px}
+.reception-card .card-flower-left{width:74px;right:10px;left:auto;bottom:6px;top:auto}
+
+.share-flower{width:84px;right:10px;bottom:8px;pointer-events:none}
+.share-card{padding-bottom:110px}
+.intro-flower{width:54px}
+.intro-flower-tl{top:0;left:0}
+.intro-flower-br{bottom:0;right:0}
+@media(max-width:520px){
+  .intro-card{width:min(360px,100%)}
+  .intro-names,.hero-names{gap:10px}
+  .intro-names b{font-size:22px}
+  .hero-names b{font-size:28px}
+  html[lang="ar"] .intro-names span{font-size:40px}
+  html[lang="ar"] .hero-names span{font-size:46px}
+  html[lang="ar"] .parents-row strong{font-size:22px}
+  .guestbook-card{padding-bottom:106px}
+  .guestbook-flower{width:76px;left:8px;bottom:8px}
+  .reception-card{padding-bottom:108px}
+  .reception-card .card-flower-left{width:64px;right:8px;bottom:6px}
+  .ceremony-card{padding-bottom:112px!important}
+  .ceremony-card .card-flower.card-flower-right{width:78px!important;right:8px!important;bottom:8px!important}
+}
+
+/* pp5: Arabic typography and the requested additions. */
+@font-face{font-family:Cairo;src:url("assets/Cairo-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Cairo;src:url("assets/Cairo-Bold.woff2") format("woff2");font-weight:600 900;font-display:swap}
+@font-face{font-family:"Quran Naskh";src:url("assets/NotoNaskhArabic-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+html[lang="ar"]{--font-serif:Cairo,Tahoma,Arial,sans-serif}
+.intro-screen{min-height:100vh;min-height:100svh}
+html[lang="ar"] .wedding-calligraphy{font-family:"1Lionsys Reqa","Quran Naskh",serif;font-weight:400;font-size:clamp(43px,11vw,62px);line-height:1.7;letter-spacing:0;margin:0 auto 18px;white-space:nowrap;position:relative;z-index:2;text-shadow:0 2px 12px rgba(208,166,92,.16)}
+.wedding-calligraphy span{font-family:Georgia,serif;font-size:.4em;vertical-align:middle;color:var(--gold);display:inline-block;margin-inline:4px}
+.intro-card .wedding-calligraphy{color:var(--burgundy)}
+.quran-card{width:min(640px,100%);margin:auto;padding:30px 26px;border:1px solid rgba(176,142,83,.32);border-radius:20px;background:rgba(255,252,246,.75);text-align:center;box-shadow:var(--shadow-md)}
+.bismillah,.quran-verse{font-family:"Quran Naskh",serif;font-weight:400;color:var(--burgundy)}
+.bismillah{font-size:25px;margin:0 0 16px;line-height:1.9}
+.quran-verse{font-size:27px;line-height:2.15;margin:0;text-align:center}
+.verse-source{font:400 12px Cairo,sans-serif;color:var(--muted);margin:15px 0 0}
+html[lang="ar"] .ceremony-card .parents-row{width:100%;max-width:520px;display:grid;grid-template-columns:minmax(0,1fr) 1px minmax(0,1fr);gap:12px;margin-bottom:20px}
+.parents-row .father-honorific{display:block;font-family:Cairo,sans-serif;font-size:14px;line-height:1.8;margin-top:10px;color:#ead8c9}
+html[lang="ar"] .parents-row strong{white-space:nowrap;font-family:"1Lionsys Reqa","Quran Naskh",serif;font-weight:400;font-size:clamp(17px,4.2vw,27px);line-height:1.9;margin-top:0}
+html[lang="ar"] .ceremony-card .couple-stack{display:flex;flex-direction:row;justify-content:center;align-items:center;gap:16px;max-width:100%;white-space:nowrap}
+html[lang="ar"] .ceremony-card .couple-stack strong{display:block;font-size:clamp(40px,10.5vw,64px);line-height:1.5;margin:0}
+.ceremony-card .couple-stack b{margin:0;font-size:28px;line-height:1.2;flex:none}
+.ceremony-card .announce{font-size:17px;line-height:1.9;margin:18px auto}
+.scratch-countdown{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;direction:rtl;width:100%;max-width:440px;margin:18px auto 24px}
+.count-unit{min-width:0;text-align:center}
+.scratch-area{position:relative;height:84px;border-radius:16px;background:#fff9ee;color:var(--burgundy);display:flex;align-items:center;justify-content:center;overflow:hidden;border:1px solid #dcc69e}
+.scratch-area strong{font:700 clamp(23px,6vw,34px) Cairo,sans-serif;line-height:1;direction:ltr}
+.count-unit>span{display:block;font:400 12px Cairo,sans-serif;margin-top:9px;color:#f5e5cf}
+.scratch-cover{display:block;position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair;transition:opacity .35s}
+.scratch-cover.revealed{opacity:0;pointer-events:none}
+.scratch-cover:focus-visible{outline:3px solid #4e1318;outline-offset:-5px}
+.scratch-hint{font:400 12px Cairo,sans-serif!important;line-height:1.9!important;color:#efdbc2!important;margin:10px 0!important}
+.guestbook-invitation{font-family:"Quran Naskh",serif!important;font-size:27px!important;font-weight:400!important;line-height:1.8!important;color:var(--burgundy);position:relative;z-index:2;margin-top:0}
+.guest-form input,.guest-form textarea{font:400 16px Cairo,sans-serif;line-height:1.8;min-width:0}
+.guest-form textarea{min-height:138px;resize:vertical}
+.guest-note{font-size:13px;line-height:1.9;text-align:center}
+.venue-name{overflow-wrap:anywhere}
+@media(max-width:520px){
+ .ceremony-card{padding-inline:16px}
+ html[lang="ar"] .ceremony-card .parents-row{gap:8px;grid-template-columns:minmax(0,1fr) 1px minmax(0,1fr)}
+ html[lang="ar"] .parents-row strong{font-size:clamp(15px,4.6vw,22px)}
+ .parents-row .father-honorific{font-size:12px}
+ .parents-row small{font-size:11px!important}
+ .quran-card{padding:24px 18px}
+ .bismillah{font-size:23px}
+ .quran-verse{font-size:24px;line-height:2.05}
+ .scratch-countdown{gap:6px}
+ .scratch-area{height:70px;border-radius:12px}
+ .count-unit>span{font-size:11px}
+ .reception-card{padding-inline:18px}
+ .guestbook-invitation{font-size:23px!important}
+ .guestbook-card{padding-inline:22px}
+ .wedding-calligraphy span{margin-inline:1px}
+}
+
+/* Bilingual controls and the verse printed directly on the original paper. */
+.quran-card{background:transparent;border:0;border-radius:0;box-shadow:none}
+.language-btn{
+ position:fixed;right:80px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:110;
+ width:52px;height:52px;border-radius:50%;border:1.4px solid rgba(255,255,255,.23);
+ background:rgba(88,20,28,.52);color:#fff;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);
+ box-shadow:0 8px 16px rgba(48,10,14,.14),inset 0 0 0 1px rgba(255,255,255,.08);
+ display:flex;align-items:center;justify-content:center;font:700 15px Cairo,Arial,sans-serif;cursor:pointer;
+}
+html[lang="en"]{--font-serif:Georgia,"Times New Roman",serif;--font-script:Georgia,"Times New Roman",serif}
+html[lang="en"] .wedding-calligraphy{font-size:clamp(24px,6.5vw,42px);font-weight:400;line-height:1.5;margin:0 auto 18px;letter-spacing:0}
+html[lang="en"] .intro-names span{font-size:clamp(26px,7.5vw,42px)}
+html[lang="en"] .hero-names span{font-size:clamp(30px,8vw,68px)}
+html[lang="en"] .ceremony-card .parents-row{width:100%;max-width:520px;display:grid;grid-template-columns:minmax(0,1fr) 1px minmax(0,1fr);gap:12px;margin-bottom:20px}
+html[lang="en"] .parents-row strong{font-size:clamp(16px,4.2vw,24px);line-height:1.5;white-space:normal;overflow-wrap:normal}
+html[lang="en"] .ceremony-card .couple-stack{display:flex;flex-direction:row;justify-content:center;align-items:center;gap:12px;white-space:nowrap}
+html[lang="en"] .ceremony-card .couple-stack strong{font-size:clamp(28px,7.2vw,54px);line-height:1.5;margin:0}
+html[lang="en"] .bismillah{font-family:var(--font-serif);font-size:clamp(18px,4.6vw,24px);line-height:1.7}
+html[lang="en"] .quran-verse{font-family:var(--font-serif);font-size:clamp(19px,4.8vw,26px);line-height:1.9}
+html[lang="en"] .guestbook-invitation{font-family:var(--font-serif)!important}
+html[lang="en"] .scratch-countdown{direction:ltr}
+html[lang="en"] .intro-copy,html[lang="en"] .eyebrow{letter-spacing:0}
+@media(max-width:520px){.language-btn{right:74px}}
+
+/* WebP <picture> wrappers add no box of their own, so every image lays out exactly as before. */
+picture{display:contents}
+
+/* Larger invisible tap areas for the small round controls; their visible size is unchanged. */
+.marvo-socials a,.slider-controls>button{position:relative}
+.marvo-socials a::after{content:"";position:absolute;inset:-4px}
+.slider-controls>button::after{content:"";position:absolute;inset:-5px}
+</style><script src="https://cdn.jsdelivr.net/npm/es-module-shims@1.10.0/dist/es-module-shims.js" async=""></script><script type="importmap">{
+  "imports": {}
+}</script></head><body>
+
+    
+        <meta charset="utf-8">
+        <meta content="width=device-width, initial-scale=1" name="viewport">
+        <title>دعوة زفاف معتز وإسراء</title>
+        <meta content="زفاف معتز وإسراء — الأحد 10 أكتوبر 2027، الساعة 8 مساءً، القاعة الملكية." name="description">
+        <link href="https://getmarvo.com/invites/pp5/" rel="canonical">
+        <meta content="دعوة زفاف معتز وإسراء" property="og:title">
+        <meta content="زفاف معتز وإسراء — الأحد 10 أكتوبر 2027، الساعة 8 مساءً، القاعة الملكية." property="og:description">
+        <meta content="website" property="og:type">
+        <meta content="https://getmarvo.com/invites/pp5/" property="og:url">
+        <meta content="https://getmarvo.com/invites/pp5/assets/share-cover.jpg?v=20271010-pp5-v2" property="og:image">
+        <meta content="https://getmarvo.com/invites/pp5/assets/share-cover.jpg?v=20271010-pp5-v2" property="og:image:secure_url">
+        <meta content="image/jpeg" property="og:image:type">
+        <meta content="1200" property="og:image:width">
+        <meta content="630" property="og:image:height">
+        <meta content="دعوة زفاف معتز وإسراء" property="og:image:alt">
+        <meta content="summary_large_image" name="twitter:card">
+        <meta content="دعوة زفاف معتز وإسراء" name="twitter:title">
+        <meta content="زفاف معتز وإسراء — الأحد 10 أكتوبر 2027، الساعة 8 مساءً، القاعة الملكية." name="twitter:description">
+        <meta content="https://getmarvo.com/invites/pp5/assets/share-cover.jpg?v=20271010-pp5-v2" name="twitter:image">
+        <link href="style.css?v=pp5-opt-1" rel="stylesheet">
+        <link as="font" crossorigin="anonymous" href="assets/1LionsysReqa-Regular.woff2" rel="preload" type="font/woff2">
+    
+    
+        <div aria-hidden="true" class="hearts-layer" id="heartsLayer"></div>
+        <button aria-label="تشغيل أو إيقاف الموسيقى" class="music-btn paused" id="musicBtn">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <button aria-label="Switch to English" class="language-btn" id="languageBtn" type="button" lang="en">EN</button>
+        <audio autoplay="" id="bgMusic" loop="" playsinline="" preload="auto">
+            <source src="https://github.com/moatazshabara/wedding2/raw/refs/heads/main/wedding-tone.mp3" type="audio/mpeg">
+        </audio>
+        <section class="intro-screen" id="introScreen">
+            <div class="intro-card">
+                <picture>
+                    <source srcset="assets/flowers-main.webp" type="image/webp">
+                    <img alt="" class="intro-flower intro-flower-tl" src="assets/flowers-main.png">
+                </picture>
+                <picture>
+                    <source srcset="assets/flowers-main.webp" type="image/webp">
+                    <img alt="" class="intro-flower intro-flower-br" src="assets/flowers-main.png">
+                </picture>
+                <div aria-hidden="true" class="seal-heart">
+                    <svg role="presentation" viewBox="0 0 64 64">
+                        <path d="M32 51.8C19.5 42.4 11 34.8 11 24.7c0-7.1 5.2-12.3 11.9-12.3 3.9 0 7.4 1.8 9.1 4.8 1.7-3 5.2-4.8 9.1-4.8 6.7 0 11.9 5.2 11.9 12.3 0 10.1-8.5 17.7-21 27.1z" fill="#fff"></path>
+                    </svg>
+                </div>
+                <h2 class="wedding-calligraphy">
+                    <span aria-hidden="true">❦</span> دعوة زفاف <span aria-hidden="true">❦</span>
+                </h2>
+                <h1 class="intro-names" id="introNames">
+                    <span>معتز</span>
+                    <b>&amp;</b>
+                    <span>إسراء</span>
+                </h1>
+                <div class="intro-ornament">
+                    <span>❦</span>
+                </div>
+                <p class="intro-date">١٠ أكتوبر ٢٠٢٧</p>
+                <p class="intro-copy">نتشرف بدعوتكم لحفل زفافنا</p>
+                <button class="open-btn glossy-btn" id="openBtn">افتح الدعوة</button>
+            </div>
+        </section>
+        <main class="shell hidden" id="app">
+            <section class="section reveal verse-section">
+                <div class="section-inner">
+                    <article class="quran-card">
+                        <p class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+                        <p class="quran-verse">﴿وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً﴾</p>
+                        <p class="verse-source">من سورة الروم، الآية ٢١</p>
+                    </article>
+                </div>
+            </section>
+            <section class="section reveal">
+                <div class="section-inner save-date">
+                    <p class="eyebrow">احفظوا هذا اليوم</p>
+                    <div class="photo-showcase">
+                        <picture>
+                            <source srcset="assets/flowers-vertical.webp" type="image/webp">
+                            <img alt="" class="showcase-flower showcase-flower-left" src="assets/flowers-vertical.png">
+                        </picture>
+                        <div class="showcase-photo visible" id="photoCard">
+                            <div class="photo-mat">
+                                <picture>
+                                    <source srcset="assets/couple-photo.webp" type="image/webp">
+                                    <img alt="معتز وإسراء" src="assets/couple-photo.jpg">
+                                </picture>
+                            </div>
+                        </div>
+                        <picture>
+                            <source srcset="assets/flowers-main.webp" type="image/webp">
+                            <img alt="" class="showcase-flower showcase-flower-right" src="assets/flowers-main.png">
+                        </picture>
+                    </div>
+                </div>
+            </section>
+            <section class="section reveal">
+                <div class="section-inner hero-area">
+                    <img alt="" class="building building-top" src="assets/classic-building.png">
+                    <h2 class="hero-names" id="heroNames">
+                        <span>معتز</span>
+                        <b>&amp;</b>
+                        <span>إسراء</span>
+                    </h2>
+                </div>
+            </section>
+            <section class="section reveal">
+                <div class="section-inner">
+                    <article class="paper-red-card ceremony-card simple-ceremony-card">
+                        <picture>
+                            <source srcset="assets/flowers-vertical.webp" type="image/webp">
+                            <img alt="" class="card-flower card-flower-right" src="assets/flowers-vertical.png">
+                        </picture>
+                        <h2 class="wedding-calligraphy">
+                            <span aria-hidden="true">❦</span> دعوة زفاف <span aria-hidden="true">❦</span>
+                        </h2>
+                        <div class="parents-row">
+                            <div>
+                                <small>والد العريس</small>
+                                <span class="father-honorific">الأستاذ</span>
+                                <strong id="groomFather">عوض شبارة</strong>
+                            </div>
+                            <span aria-hidden="true" class="divider-v"></span>
+                            <div>
+                                <small>والد العروسة</small>
+                                <span class="father-honorific">الأستاذ</span>
+                                <strong id="brideFather">محمد الخضري</strong>
+                            </div>
+                        </div>
+                        <p class="announce">
+                            بكل الحب والفرح ندعوكم<br>لمشاركتنا حفل زفافنا
+                        </p>
+                        <div class="couple-stack">
+                            <strong id="groomName">معتز</strong>
+                            <b>&amp;</b>
+                            <strong id="brideName">إسراء</strong>
+                        </div>
+                    </article>
+                </div>
+            </section>
+            <section class="section reveal">
+                <div class="section-inner">
+                    <article class="paper-red-card reception-card">
+                        <picture>
+                            <source srcset="assets/flowers-vertical.webp" type="image/webp">
+                            <img alt="" class="card-flower card-flower-left" src="assets/flowers-vertical.png">
+                        </picture>
+                        <h3>حفل الزفاف</h3>
+                        <h4>نسعد بحضوركم ومشاركتكم فرحتنا</h4>
+                        <div class="reception-meta">
+                            <span id="weekdayText">الأحد</span>
+                            <span id="timeText">٨ مساءً</span>
+                        </div>
+                        <div class="date-block">
+                            <div class="date-day" id="dayText">١٠</div>
+                            <div class="date-side">
+                                <span id="monthText">أكتوبر</span>
+                                <span id="yearText">٢٠٢٧</span>
+                            </div>
+                        </div>
+                        <div class="countdown">
+                            <p>العد التنازلي لحفل الزفاف</p>
+                            <p class="scratch-hint">خربشوا المربعات… واكتشفوا فاضل قد إيه على أجمل ليلة لينا ♥</p>
+                            <div class="scratch-countdown" id="countdownText">
+                                <div class="count-unit">
+                                    <div class="scratch-area">
+                                        <strong id="count-days">٠٠</strong>
+                                        <canvas aria-label="اكشف عدد يوم بالخربشة أو الضغط على Enter" class="scratch-cover" role="button" tabindex="0"></canvas>
+                                    </div>
+                                    <span>يوم</span>
+                                </div>
+                                <div class="count-unit">
+                                    <div class="scratch-area">
+                                        <strong id="count-hours">٠٠</strong>
+                                        <canvas aria-label="اكشف عدد ساعة بالخربشة أو الضغط على Enter" class="scratch-cover" role="button" tabindex="0"></canvas>
+                                    </div>
+                                    <span>ساعة</span>
+                                </div>
+                                <div class="count-unit">
+                                    <div class="scratch-area">
+                                        <strong id="count-minutes">٠٠</strong>
+                                        <canvas aria-label="اكشف عدد دقيقة بالخربشة أو الضغط على Enter" class="scratch-cover" role="button" tabindex="0"></canvas>
+                                    </div>
+                                    <span>دقيقة</span>
+                                </div>
+                                <div class="count-unit">
+                                    <div class="scratch-area">
+                                        <strong id="count-seconds">٠٠</strong>
+                                        <canvas aria-label="اكشف عدد ثانية بالخربشة أو الضغط على Enter" class="scratch-cover" role="button" tabindex="0"></canvas>
+                                    </div>
+                                    <span>ثانية</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="calendar-card">
+                            <div class="calendar-title" id="calendarTitle">أكتوبر ٢٠٢٧</div>
+                            <div class="calendar-grid" id="calendarGrid"></div>
+                        </div>
+                        <a class="calendar-link" href="#" id="calendarBtn">أضف إلى التقويم</a>
+                        <a class="calendar-link apple-calendar" href="pp5-wedding.ics">تقويم آبل</a>
+                    </article>
+                </div>
+            </section>
+            <section class="section reveal">
+                <div class="section-inner venue-wrap">
+                    <h3 class="venue-title">مكان حفل الزفاف</h3>
+                    <p class="venue-name" id="venueName">القاعة الملكية</p>
+                    <p class="venue-name">الأحد ١٠ أكتوبر ٢٠٢٧ · الساعة ٨ مساءً</p>
+                    <div class="map-box">
+                        <iframe allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=30.8021598,30.9336641&amp;z=16&amp;output=embed" title="موقع حفل الزفاف — القاعة الملكية"></iframe>
+                    </div>
+                    <div class="map-actions">
+                        <a class="map-btn primary glossy-btn" href="https://maps.app.goo.gl/34GCidiHombPKHAr9" id="locationBtn" rel="noopener noreferrer" target="_blank">افتح اللوكيشن</a>
+                        <a class="map-btn secondary" href="https://maps.app.goo.gl/34GCidiHombPKHAr9" id="viewMapsBtn" rel="noopener noreferrer" target="_blank">Google Maps</a>
+                    </div>
+                </div>
+            </section>
+            <section class="section reveal" id="gallerySection">
+                <div class="section-inner">
+                    <article class="memories-card">
+                        <h3>وياك يحلو العمر</h3>
+                        <p>في كل صورة حكاية حب، وأجمل حكاياتنا لسه هتبدأ بوجودكم معانا.</p>
+                        <div aria-label="صور معتز وإسراء" aria-roledescription="carousel" class="photo-slider" id="photoSlider" role="region" tabindex="0">
+                            <picture>
+                                <source srcset="assets/photo-1.webp" type="image/webp">
+                                <img alt="من حكاية معتز وإسراء — 1" class="memory-slide" decoding="async" loading="lazy" src="assets/photo-1.jpg">
+                            </picture>
+                            <picture>
+                                <source srcset="assets/photo-2.webp" type="image/webp">
+                                <img alt="من حكاية معتز وإسراء — 2" class="memory-slide" decoding="async" loading="lazy" src="assets/photo-2.jpg">
+                            </picture>
+                            <picture>
+                                <source srcset="assets/photo-3.webp" type="image/webp">
+                                <img alt="من حكاية معتز وإسراء — 3" class="memory-slide" decoding="async" loading="lazy" src="assets/photo-3.jpg">
+                            </picture>
+                            <picture>
+                                <source srcset="assets/couple-photo.webp" type="image/webp">
+                                <img alt="من حكاية معتز وإسراء — 4" class="memory-slide" decoding="async" loading="lazy" src="assets/couple-photo.jpg">
+                            </picture>
+                        </div>
+                        <div class="slider-controls" dir="ltr">
+                            <button aria-label="الصورة السابقة" id="slidePrev" type="button">‹</button>
+                            <div class="slide-dots" id="slideDots"></div>
+                            <button aria-label="إيقاف الصور" aria-pressed="false" id="slidePlay" type="button">Ⅱ</button>
+                            <button aria-label="الصورة التالية" id="slideNext" type="button">›</button>
+                        </div>
+                    </article>
+                </div>
+            </section>
+            <section class="section reveal">
+                <div class="section-inner">
+                    <article class="guestbook-card">
+                        <picture>
+                            <source srcset="assets/flowers-main.webp" type="image/webp">
+                            <img alt="" class="guestbook-flower" src="assets/flowers-main.png">
+                        </picture>
+                        <h3 class="guestbook-invitation">وجودكم أجمل هدية، وكلماتكم ذكرى نحتفظ بها في أول صفحات حكايتنا.</h3>
+                        <form class="guest-form" id="guestForm">
+                            <input aria-label="الاسم" autocomplete="name" id="guestName" maxlength="100" name="name" placeholder="اسمك الكريم" required="" type="text">
+                            <textarea aria-label="رسالتك" id="guestMessage" maxlength="2000" name="message" placeholder="اكتبوا لنا كلمة من القلب…" required=""></textarea>
+                            <div class="guest-actions">
+                                <button class="glossy-btn" type="submit">إرسال التهنئة</button>
+                            </div>
+                            <p aria-live="polite" class="guest-empty" id="guestStatus" role="status"></p>
+                        </form>
+                        <div class="wishes-heading">
+                            <h3>دفتر المحبة</h3>
+                            <p>اكتبوا لنا كلمة من القلب، لتبقى ذكرى جميلة في بداية حكايتنا.</p>
+                        </div>
+                        <div aria-busy="true" aria-live="polite" class="guest-list" id="guestList"></div>
+                        <p class="guest-note" id="guestListStatus" role="status"></p>
+                        <button class="wishes-more" hidden="" id="loadMoreWishes" type="button">عرض المزيد</button>
+                    </article>
+                </div>
+            </section>
+            <section class="section reveal">
+                <div class="section-inner">
+                    <article class="share-card">
+                        <picture>
+                            <source srcset="assets/flowers-main.webp" type="image/webp">
+                            <img alt="" class="share-flower" src="assets/flowers-main.png">
+                        </picture>
+                        <div class="share-content">
+                            <p class="share-script">شاركوا فرحتنا</p>
+                            <h3>مشاركة الدعوة</h3>
+                            <p class="share-copy">شاركوها مع الأهل والأصحاب</p>
+                            <div aria-label="مشاركة الدعوة" class="share-buttons">
+                                <a class="share-btn" href="#" id="whatsappShare" rel="noopener" target="_blank">
+                                    <svg aria-hidden="true" viewBox="0 0 24 24">
+                                        <path d="M12 2a9.7 9.7 0 0 0-8.4 14.6L2.3 21.7l5.2-1.3A9.8 9.8 0 1 0 12 2Zm0 17.7a8 8 0 0 1-4.1-1.1l-.3-.2-3.1.8.8-3-.2-.3A8 8 0 1 1 12 19.7Zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.6.2l-.7.9c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.3.2-.4.5-.9.1-.2.1-.3 0-.5L9.5 8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.5 3.9 1.7.7 2.4.8 3.3.7 1-.1 1.4-.7 1.6-1.3.2-.6.2-1.1.1-1.2-.1-.2-.4-.2-.9-.5Z"></path>
+                                    </svg>
+                                    <span>WhatsApp</span>
+                                </a>
+                                <a class="share-btn" href="#" id="facebookShare" rel="noopener" target="_blank">
+                                    <svg aria-hidden="true" viewBox="0 0 24 24">
+                                        <path d="M13.7 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5H17V3.6c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3V10H7.5v3.1h2.8V21h3.4Z"></path>
+                                    </svg>
+                                    <span>Facebook</span>
+                                </a>
+                                <a class="share-btn" href="#" id="telegramShare" rel="noopener" target="_blank">
+                                    <svg aria-hidden="true" viewBox="0 0 24 24">
+                                        <path d="m21.5 4.1-3 14.2c-.2 1-1 1.2-1.8.7l-4.6-3.4-2.2 2.1c-.2.3-.5.5-.9.5l.3-4.7 8.6-7.8c.4-.3-.1-.5-.6-.2L6.7 12.2 2.1 10.8c-1-.3-1-1 .2-1.5l17.8-6.9c.8-.3 1.6.2 1.4 1.7Z"></path>
+                                    </svg>
+                                    <span>Telegram</span>
+                                </a>
+                                <button class="share-btn" id="copyShare" type="button">
+                                    <svg aria-hidden="true" viewBox="0 0 24 24">
+                                        <path d="M8 7V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h3Zm2 0h5a2 2 0 0 1 2 2v5h2V5h-9v2Zm5 2H5v10h10V9Z"></path>
+                                    </svg>
+                                    <span>نسخ الرابط</span>
+                                </button>
+                            </div>
+                            <p aria-live="polite" class="share-status" id="shareStatus" role="status"></p>
+                        </div>
+                    </article>
+                </div>
+            </section>
+            <footer class="footer">
+                <p class="marvo-greeting">زوز يهنئ العروسين — لتصميم دعوتك تواصل معنا</p>
+                <div aria-label="Marvo social media" class="marvo-socials">
+                    <a aria-label="WhatsApp" href="https://wa.me/201011486211" rel="noopener noreferrer" target="_blank">
+                        <svg aria-hidden="true" viewBox="0 0 24 24">
+                            <path d="M12 2a9.7 9.7 0 0 0-8.4 14.6L2.3 21.7l5.2-1.3A9.8 9.8 0 1 0 12 2Zm0 17.7a8 8 0 0 1-4.1-1.1l-.3-.2-3.1.8.8-3-.2-.3A8 8 0 1 1 12 19.7Zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.6.2l-.7.9c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.3.2-.4.5-.9.1-.2.1-.3 0-.5L9.5 8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.5 3.9 1.7.7 2.4.8 3.3.7 1-.1 1.4-.7 1.6-1.3.2-.6.2-1.1.1-1.2-.1-.2-.4-.2-.9-.5Z"></path>
+                        </svg>
+                </a></div><a aria-label="WhatsApp" href="https://wa.me/201011486211" rel="noopener noreferrer" target="_blank">
+                </a><a class="marvo-phone" href="https://wa.me/201011486211" rel="noopener noreferrer" target="_blank">01011486211</a>
+            </footer>
+        </main>
+    
+
+<script>const INVITE = {
+ invitationId: '883e949b-93af-4199-9545-da0e8a033e14', slug:'pp5',
+ shareUrl:'https://getmarvo.com/invites/pp5/',
+ weddingDate:'2027-10-10T20:00:00+03:00',
+ locationUrl:'https://maps.app.goo.gl/34GCidiHombPKHAr9'
+};
+const COPY={
+ guestSending:'جارٍ حفظ كلمتكم الجميلة…',guestSuccess:'وصلت رسالتكم وظهرت في دفتر المحبة، شكرًا من القلب ♥',
+ guestRequired:'اكتبوا الاسم والرسالة من فضلكم.',guestError:'تعذّر حفظ الرسالة الآن. حاولوا مرة أخرى من فضلكم.',
+ noWishesYet:'كونوا أول من يترك لنا ذكرى جميلة ♥',wishesError:'تعذّر تحميل التهاني الآن. حاولوا مرة أخرى لاحقًا.',
+ copied:'تم نسخ رابط الدعوة!',
+ shareText:'يسعدنا دعوتكم لحفل زفاف معتز وإسراء، الأحد ١٠ أكتوبر ٢٠٢٧، الساعة ٨ مساءً. بحضوركم تتم فرحتنا ♥'
+};
+const $ = sel => document.querySelector(sel);
+const $$ = sel => document.querySelectorAll(sel);
+let currentLang = 'ar';
+let heartInterval = null;
+let opened = false;
+let resumeTimer = null;
+let autoScrollFrame = null;
+let scrollPosition = 0;
+let scrollLastTime = null;
+let isTouching = false;
+let userPausedUntil = 0;
+const t = () => currentLang === 'en' ? ENGLISH_COPY : COPY;
+
+// Keep the original Arabic text nodes so switching back restores the same markup.
+const ENGLISH_TEXT = {
+ "دعوة زفاف": "Wedding Invitation",
+ "معتز": "Moataz",
+ "إسراء": "Esraa",
+ "١٠ أكتوبر ٢٠٢٧": "10 October 2027",
+ "نتشرف بدعوتكم لحفل زفافنا": "We would be delighted to have you at our wedding",
+ "افتح الدعوة": "Open Invitation",
+ "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ": "In the name of Allah, the Most Compassionate, the Most Merciful",
+ "﴿وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً﴾": "“And among His signs is that He created for you spouses from among yourselves, so that you may find tranquility in them, and He placed affection and mercy between you.”",
+ "من سورة الروم، الآية ٢١": "Meaning of Surah Ar-Rum, verse 21",
+ "احفظوا هذا اليوم": "Save the Date",
+ "والد العريس": "Groom’s Father",
+ "والد العروسة": "Bride’s Father",
+ "الحاج": "Al-Hajj",
+ "الأستاذ": "Mr.",
+ "محمد أحمد محمد": "Awad Shabara",
+ "أحمد محمد أحمد": "Mohamed Elkhodary",
+ "بكل الحب والفرح ندعوكم": "With love and joy, we invite you",
+ "لمشاركتنا حفل زفافنا": "to celebrate our wedding",
+ "حفل الزفاف": "Wedding Celebration",
+ "نسعد بحضوركم ومشاركتكم فرحتنا": "Your presence will make our joy complete",
+ "الأحد": "Sunday",
+ "٨ مساءً": "8 PM",
+ "١٠": "10",
+ "أكتوبر": "October",
+ "٢٠٢٧": "2027",
+ "العد التنازلي لحفل الزفاف": "Counting Down to Our Wedding",
+ "خربشوا المربعات… واكتشفوا فاضل قد إيه على أجمل ليلة لينا ♥": "Scratch the squares… see how soon our beautiful night begins ♥",
+ "يوم": "Days",
+ "ساعة": "Hours",
+ "دقيقة": "Minutes",
+ "ثانية": "Seconds",
+ "أكتوبر ٢٠٢٧": "October 2027",
+ "أضف إلى التقويم": "Add to Calendar",
+ "تقويم آبل": "Apple Calendar",
+ "مكان حفل الزفاف": "Wedding Venue",
+ "الأحد ١٠ أكتوبر ٢٠٢٧ · الساعة ٨ مساءً": "Sunday, 10 October 2027 · 8 PM",
+ "افتح اللوكيشن": "Open Location",
+ "وياك يحلو العمر": "Life Is Sweeter with You",
+ "في كل صورة حكاية حب، وأجمل حكاياتنا لسه هتبدأ بوجودكم معانا.": "Every photo tells a love story. With you beside us, our most beautiful chapter is about to begin.",
+ "وجودكم أجمل هدية، وكلماتكم ذكرى نحتفظ بها في أول صفحات حكايتنا.": "Your presence is our greatest gift; your words will be a treasured memory as our story begins.",
+ "اسمك الكريم": "Your name",
+ "الاسم": "Name",
+ "رسالتك": "Your message",
+ "اكتبوا لنا كلمة من القلب…": "Leave us a heartfelt message…",
+ "إرسال التهنئة": "Send Your Wishes",
+ "دفتر المحبة": "Our Guestbook",
+ "اكتبوا لنا كلمة من القلب، لتبقى ذكرى جميلة في بداية حكايتنا.": "Leave a heartfelt message for us to treasure as we begin our life together.",
+ "عرض المزيد": "Show More",
+ "شاركوا فرحتنا": "Share Our Joy",
+ "مشاركة الدعوة": "Share the Invitation",
+ "شاركوها مع الأهل والأصحاب": "Share with family and friends",
+ "نسخ الرابط": "Copy Link",
+ "مارفو تهنئ العروسين — لتصميم دعوتك تواصل معنا": "Marvo wishes the couple a lifetime of happiness — Contact us for your invitation",
+ "معتز وإسراء": "Moataz & Esraa",
+ "صور معتز وإسراء": "Photos of Moataz & Esraa",
+ "الصورة السابقة": "Previous photo",
+ "الصورة التالية": "Next photo",
+ "موقع حفل الزفاف — القاعة الملكية": "Wedding venue — القاعة الملكية",
+ "من حكاية معتز وإسراء — 1": "Moataz & Esraa’s story — 1",
+ "من حكاية معتز وإسراء — 2": "Moataz & Esraa’s story — 2",
+ "من حكاية معتز وإسراء — 3": "Moataz & Esraa’s story — 3",
+ "من حكاية معتز وإسراء — 4": "Moataz & Esraa’s story — 4"
+};
+const ENGLISH_COPY = {
+ guestSending:'Saving your heartfelt message…',guestSuccess:'Your message is now in our guestbook. Thank you from the heart ♥',
+ guestRequired:'Please enter your name and message.',guestError:'Your message could not be saved. Please try again.',
+ noWishesYet:'Be the first to leave us a beautiful memory ♥',wishesError:'Wishes could not be loaded. Please try again later.',
+ copied:'Invitation link copied!',shareText:'Join us for the wedding of Moataz & Esraa on Sunday, 10 October 2027, at 8 PM. Your presence will make our joy complete ♥',
+ scratchHere:'Scratch here',revealed:'Number revealed',scratchLabels:['Reveal days by scratching or pressing Enter','Reveal hours by scratching or pressing Enter','Reveal minutes by scratching or pressing Enter','Reveal seconds by scratching or pressing Enter'],
+ playMusic:'Play music',pauseMusic:'Pause music',playSlides:'Play slideshow',pauseSlides:'Pause slideshow',photo:'Photo',
+ calendarTitle:'Moataz & Esraa’s Wedding',calendarDetails:'Sunday, 10 October 2027, at 8 PM, Cairo time.'
+};
+Object.assign(COPY,{
+ scratchHere:'اخربش هنا',revealed:'تم كشف الرقم',scratchLabels:['اكشف عدد يوم بالخربشة أو الضغط على Enter','اكشف عدد ساعة بالخربشة أو الضغط على Enter','اكشف عدد دقيقة بالخربشة أو الضغط على Enter','اكشف عدد ثانية بالخربشة أو الضغط على Enter'],
+ playMusic:'تشغيل الموسيقى',pauseMusic:'إيقاف الموسيقى',playSlides:'تشغيل الصور',pauseSlides:'إيقاف الصور',photo:'صورة',
+ calendarTitle:'حفل زفاف معتز وإسراء',calendarDetails:'الأحد ١٠ أكتوبر ٢٠٢٧، الساعة ٨ مساءً بتوقيت القاهرة.'
+});
+const languageTextNodes=[],languageAttributes=[];
+function captureLanguageContent(){
+ const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+ while(walker.nextNode()){
+  const node=walker.currentNode,arabic=node.nodeValue.trim();
+  if(Object.prototype.hasOwnProperty.call(ENGLISH_TEXT,arabic))languageTextNodes.push({node,original:node.nodeValue,arabic});
+ }
+ document.querySelectorAll('[placeholder],[aria-label],[alt],[title]').forEach(element=>{
+  ['placeholder','aria-label','alt','title'].forEach(attribute=>{
+   const arabic=element.getAttribute(attribute);
+   if(Object.prototype.hasOwnProperty.call(ENGLISH_TEXT,arabic))languageAttributes.push({element,attribute,arabic});
+  });
+ });
+}
+function applyLanguage(language){
+ currentLang=language==='en'?'en':'ar';
+ document.documentElement.lang=currentLang;document.documentElement.dir=currentLang==='ar'?'rtl':'ltr';
+ languageTextNodes.forEach(({node,original,arabic})=>{node.nodeValue=currentLang==='ar'?original:original.replace(arabic,ENGLISH_TEXT[arabic]);});
+ languageAttributes.forEach(({element,attribute,arabic})=>element.setAttribute(attribute,currentLang==='ar'?arabic:ENGLISH_TEXT[arabic]));
+ const button=$('#languageBtn');button.textContent=currentLang==='ar'?'EN':'ع';button.lang=currentLang==='ar'?'en':'ar';
+ button.setAttribute('aria-label',currentLang==='ar'?'Switch to English':'التغيير إلى العربية');
+ document.title=currentLang==='ar'?'دعوة زفاف معتز وإسراء':'Moataz & Esraa — Wedding Invitation';
+ buildCalendar();updateCountdown();updateShareLinks();setupCalendar();syncMusicButton();
+ $('#slidePlay').setAttribute('aria-label',slidePaused?t().playSlides:t().pauseSlides);
+ [...$('#slideDots').children].forEach((el,i)=>el.setAttribute('aria-label',`${t().photo} ${i+1}`));
+ $$('.scratch-cover').forEach((el,i)=>el.setAttribute('aria-label',el.classList.contains('revealed')?t().revealed:t().scratchLabels[i]));
+ const status=$('#guestStatus');if(status.dataset.state)status.textContent=t()[status.dataset.state];
+ if($('#shareStatus').textContent)$('#shareStatus').textContent=t().copied;
+ renderWishes();
+ document.dispatchEvent(new Event('invitationlanguagechange'));
+ pauseAutoScroll();
+}
+
+
+function stopAutoScroll(){
+  if (autoScrollFrame !== null) cancelAnimationFrame(autoScrollFrame);
+  autoScrollFrame = null;
+  scrollLastTime = null;
+}
+function formHasFocus(){return document.activeElement && /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName);}
+function startAutoScroll(){
+  stopAutoScroll();
+  // Respect the phone's Reduce Motion setting, like the other Marvo templates.
+  if (!opened || formHasFocus() || isTouching || document.hidden || performance.now() < userPausedUntil || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.documentElement.style.scrollBehavior = 'auto';
+  scrollPosition = window.scrollY;
+  function step(ts){
+    if (formHasFocus() || isTouching || document.hidden) { stopAutoScroll(); return; }
+    if (scrollLastTime === null) scrollLastTime = ts;
+    const dt = Math.min((ts - scrollLastTime) / 1000, .05);
+    scrollLastTime = ts;
+    const max = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    if (scrollPosition >= max - 1) {stopAutoScroll(); return;}
+    scrollPosition = Math.min(scrollPosition + 28 * dt, max);
+    window.scrollTo(0,scrollPosition);
+    autoScrollFrame = requestAnimationFrame(step);
+  }
+  autoScrollFrame = requestAnimationFrame(step);
+}
+function pauseAutoScroll(){
+  if (!opened) return;
+  stopAutoScroll();
+  clearTimeout(resumeTimer);
+  userPausedUntil = performance.now()+5000;
+  resumeTimer = setTimeout(startAutoScroll,5010);
+}
+function buildCalendar(){
+  const grid=$('#calendarGrid');grid.replaceChildren();
+  const days=currentLang==='ar'?['ن','ث','ر','خ','ج','س','ح']:['Mo','Tu','We','Th','Fr','Sa','Su'];
+  days.forEach(v=>{const d=document.createElement('div');d.className='weekday';d.textContent=v;grid.append(d);});
+  const blanks=(new Date(Date.UTC(2027,9,1)).getUTCDay()+6)%7;
+  for(let i=0;i<blanks;i++)grid.append(document.createElement('div'));
+  for(let n=1;n<=31;n++){
+    const d=document.createElement('div');d.textContent=n.toLocaleString(currentLang==='ar'?'ar-EG':'en-US');
+    if(n===10)d.className='selected';grid.append(d);
+  }
+}
+function updateCountdown(){
+  const diff=Math.max(0,new Date(INVITE.weddingDate).getTime()-Date.now());
+  const values=[Math.floor(diff/86400000),Math.floor(diff/3600000)%24,Math.floor(diff/60000)%60,Math.floor(diff/1000)%60];
+  ['days','hours','minutes','seconds'].forEach((unit,i)=>{
+    document.getElementById('count-'+unit).textContent=values[i].toLocaleString(currentLang==='ar'?'ar-EG':'en-US',{minimumIntegerDigits:2});
+  });
+}
+function openInvitation(trigger){
+  if(opened)return;
+  opened=true;tryStartMusic();
+  const r=trigger.getBoundingClientRect();burstHearts(r.left+r.width/2,r.top+r.height/2,10);
+  clearTimeout(resumeTimer);
+  document.body.classList.remove('intro-active');$('#introScreen').classList.add('hidden');$('#app').classList.remove('hidden');
+  document.documentElement.style.scrollBehavior='auto';window.scrollTo(0,0);revealOnScroll();setupScratchCards();
+  userPausedUntil=0;startAutoScroll();
+}
+function toggleMusic(){const a=$('#bgMusic');if(a.paused)a.play().then(syncMusicButton).catch(syncMusicButton);else {a.pause();syncMusicButton();}}
+function setupCalendar(){
+  const google='https://www.google.com/calendar/render?'+new URLSearchParams({
+    action:'TEMPLATE',text:t().calendarTitle,dates:'20271010T170000Z/20271010T180000Z',
+    details:t().calendarDetails+'\n'+INVITE.locationUrl+'\n'+INVITE.shareUrl,
+    location:'القاعة الملكية',ctz:'Africa/Cairo'
+  });
+  const apple=/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent);
+  const ics=currentLang==='en'?'pp5-wedding-en.ics':'pp5-wedding.ics';
+  $('#calendarBtn').href=apple?ics:google;
+  $('.apple-calendar').href=ics;
+  if(!apple){$('#calendarBtn').target='_blank';$('#calendarBtn').rel='noopener noreferrer';}
+}
+function updateShareLinks(){
+  const u=INVITE.shareUrl;
+  $('#whatsappShare').href='https://wa.me/?text='+encodeURIComponent(t().shareText+'\n'+u);
+  $('#facebookShare').href='https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(u);
+  $('#telegramShare').href='https://t.me/share/url?url='+encodeURIComponent(u)+'&text='+encodeURIComponent(t().shareText);
+}
+async function copyInvite(){
+  try{await navigator.clipboard.writeText(INVITE.shareUrl);}
+  catch(_){const a=document.createElement('textarea');a.value=INVITE.shareUrl;a.style.position='fixed';a.style.opacity='0';document.body.append(a);a.select();a.setSelectionRange(0,a.value.length);const ok=document.execCommand('copy');a.remove();if(!ok)return;}
+  $('#shareStatus').textContent=t().copied;setTimeout(()=>$('#shareStatus').textContent='',2600);
+}
+
+let slideIndex=0,slidePaused=false,slideTimer=null,slideInView=false;
+function showSlide(n){
+  const slides=[...$$('.memory-slide')];slideIndex=(n+slides.length)%slides.length;
+  slides.forEach((el,i)=>{
+    el.className='memory-slide'+(i===slideIndex?' is-current':i===(slideIndex+slides.length-1)%slides.length?' is-prev':i===(slideIndex+1)%slides.length?' is-next':'');
+    el.setAttribute('aria-hidden',String(i!==slideIndex));
+  });
+  [...$('#slideDots').children].forEach((el,i)=>{el.classList.toggle('active',i===slideIndex);el.setAttribute('aria-pressed',String(i===slideIndex));});
+}
+function scheduleSlides(){clearInterval(slideTimer);if(!slidePaused && slideInView && !document.hidden)slideTimer=setInterval(()=>showSlide(slideIndex+1),4200);}
+function setupGallery(){
+  $$('.memory-slide').forEach((_,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',`${t().photo} ${i+1}`);b.onclick=()=>{showSlide(i);scheduleSlides();};$('#slideDots').append(b);});
+  $('#slidePrev').onclick=()=>{showSlide(slideIndex-1);scheduleSlides();};
+  $('#slideNext').onclick=()=>{showSlide(slideIndex+1);scheduleSlides();};
+  $('#slidePlay').onclick=()=>{slidePaused=!slidePaused;$('#slidePlay').textContent=slidePaused?'▶︎':'Ⅱ';$('#slidePlay').setAttribute('aria-pressed',String(slidePaused));$('#slidePlay').setAttribute('aria-label',slidePaused?t().playSlides:t().pauseSlides);scheduleSlides();};
+  let touchX=null;
+  $('#photoSlider').addEventListener('touchstart',e=>touchX=e.touches[0].clientX,{passive:true});
+  $('#photoSlider').addEventListener('touchend',e=>{if(touchX!==null){const dx=e.changedTouches[0].clientX-touchX;if(Math.abs(dx)>35){showSlide(slideIndex+(dx<0?1:-1));scheduleSlides();}}touchX=null;},{passive:true});
+  $('#photoSlider').addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();showSlide(slideIndex+(e.key==='ArrowLeft'?-1:1));scheduleSlides();}});
+  new IntersectionObserver(entries=>{slideInView=entries[0].isIntersecting;scheduleSlides();},{threshold:.25}).observe($('#photoSlider'));
+  showSlide(0);
+}
+
+let wishes=[],wishesLoaded=false,wishesFailed=false,wishesLimit=20;
+const GUESTBOOK_URL=new URL('guestbook.php',document.currentScript.src);
+let pendingSubmission=null;
+async function localGuestbook(options={}){
+  const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),15000);
+  try{
+    const response=await fetch(GUESTBOOK_URL,{cache:'no-store',...options,signal:controller.signal});
+    if(!response.ok || !(response.headers.get('Content-Type')||'').includes('application/json'))throw new Error('Guestbook unavailable');
+    const result=await response.json();
+    if(result.invitation_id!==INVITE.invitationId || !Array.isArray(result.entries))throw new Error('Invalid guestbook');
+    return result.entries;
+  }finally{clearTimeout(timer);}
+}
+function renderWishes(){
+  const list=$('#guestList');list.replaceChildren();
+  wishes.forEach(w=>{
+    const item=document.createElement('article');item.className='wish-item';
+    const name=document.createElement('strong');name.dir='auto';name.textContent=w.guest_name;
+    const message=document.createElement('p');message.dir='auto';message.textContent=w.message;
+    item.append(name,message);list.append(item);
+  });
+  $('#guestListStatus').textContent=wishesFailed?t().wishesError:wishesLoaded&&!wishes.length?t().noWishesYet:'';
+  $('#loadMoreWishes').hidden=wishes.length<wishesLimit;
+}
+async function loadWishes(){
+  $('#guestList').setAttribute('aria-busy','true');
+  try{
+    const data=await localGuestbook();
+    wishes=data.slice(0,wishesLimit);
+    wishesFailed=false;wishesLoaded=true;
+  }catch(_){wishesFailed=true;}
+  finally{$('#guestList').setAttribute('aria-busy','false');renderWishes();}
+}
+function setGuestStatus(key){$('#guestStatus').dataset.state=key;$('#guestStatus').textContent=t()[key];}
+async function submitWish(e){
+  e.preventDefault();pauseAutoScroll();
+  const form=e.currentTarget,name=$('#guestName').value.trim(),message=$('#guestMessage').value.trim();
+  if(!name||!message){setGuestStatus('guestRequired');return;}
+  const button=form.querySelector('button[type="submit"]');button.disabled=true;setGuestStatus('guestSending');
+  try{
+    const signature=JSON.stringify([name,message]);
+    if(!pendingSubmission||pendingSubmission.signature!==signature)pendingSubmission={signature,id:window.crypto?.randomUUID?crypto.randomUUID():`${Date.now()}-${Math.random().toString(36).slice(2)}`};
+    const entries=await localGuestbook({method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,message,submission_id:pendingSubmission.id,invitation_id:INVITE.invitationId})});
+    form.reset();setGuestStatus('guestSuccess');
+    wishes=entries.slice(0,wishesLimit);wishesFailed=false;wishesLoaded=true;pendingSubmission=null;renderWishes();
+    const box=$('#guestList');box.scrollTop=0;
+  }catch(_){setGuestStatus('guestError');}
+  finally{button.disabled=false;pauseAutoScroll();}
+}
+function initializeInvitation(){
+  captureLanguageContent();
+  $('#languageBtn').onclick=()=>applyLanguage(currentLang==='ar'?'en':'ar');
+  const audio=$('#bgMusic');['play','pause','ended'].forEach(evt=>audio.addEventListener(evt,syncMusicButton));
+  $('#openBtn').onclick=e=>openInvitation(e.currentTarget);
+  $('#musicBtn').onclick=toggleMusic;
+  $('#copyShare').onclick=copyInvite;
+  $('#guestForm').addEventListener('submit',submitWish);
+  $('#loadMoreWishes').onclick=()=>{wishesLimit+=20;loadWishes();};
+  ['wheel','keydown'].forEach(evt=>window.addEventListener(evt,pauseAutoScroll,{passive:true}));
+  window.addEventListener('pointerdown',()=>{isTouching=true;pauseAutoScroll();},{passive:true});
+  window.addEventListener('pointercancel',()=>{isTouching=false;pauseAutoScroll();},{passive:true});
+  window.addEventListener('touchstart',()=>{isTouching=true;pauseAutoScroll();},{passive:true});
+  ['touchend','touchcancel'].forEach(evt=>window.addEventListener(evt,()=>{isTouching=false;pauseAutoScroll();},{passive:true}));
+  window.addEventListener('pointerup',()=>{isTouching=false;pauseAutoScroll();},{passive:true});
+  document.addEventListener('focusin',()=>{if(formHasFocus())pauseAutoScroll();});
+  document.addEventListener('focusout',e=>{if(/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))pauseAutoScroll();});
+  window.addEventListener('scroll',revealOnScroll,{passive:true});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)stopAutoScroll();else pauseAutoScroll();scheduleSlides();});
+  function firstGesture(e){if(e.target.closest('#musicBtn'))return;tryStartMusic();['pointerdown','touchstart','keydown'].forEach(evt=>document.removeEventListener(evt,firstGesture,true));}
+  ['pointerdown','touchstart','keydown'].forEach(evt=>document.addEventListener(evt,firstGesture,{capture:true,passive:true}));
+  buildCalendar();updateCountdown();updateShareLinks();setupCalendar();setupGallery();setupScratchCards();loadWishes();
+  applyLanguage('ar');
+  setInterval(updateCountdown,1000);setInterval(()=>{if(!document.hidden)loadWishes();},45000);startHearts();revealOnScroll();tryStartMusic();
+}
+
+function createFallingHeart(){
+  if (document.hidden) return;
+  const heart = document.createElement("div");
+  heart.className = "fall-heart";
+  heart.textContent = Math.random() > 0.5 ? "♥︎" : "❤︎";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (8 + Math.random() * 8) + "px";
+  const duration = 10 + Math.random() * 6;
+  heart.style.animationDuration = duration + "s";
+  heart.setAttribute("aria-hidden", "true");
+  heart.style.color = document.body.classList.contains("intro-active")
+    ? (Math.random() > 0.5 ? "rgba(255,255,255,.35)" : "rgba(221,185,158,.28)")
+    : "rgba(78,19,24,.23)";
+  $("#heartsLayer").appendChild(heart);
+  setTimeout(() => heart.remove(), duration * 1000 + 100);
+}
+
+function startHearts(){
+  if (!heartInterval) {
+    for (let i = 0; i < 4; i++) createFallingHeart();
+    heartInterval = setInterval(createFallingHeart, 700);
+  }
+}
+
+function burstHearts(x, y, count = 16, small = false){
+  for (let i = 0; i < count; i++) {
+    const heart = document.createElement("div");
+    heart.className = "burst-heart";
+    heart.textContent = Math.random() > 0.5 ? "♥︎" : "❤︎";
+    heart.style.left = x + "px";
+    heart.style.top = y + "px";
+    heart.setAttribute("aria-hidden", "true");
+    heart.style.fontSize = ((small ? 8 : 13) + Math.random() * (small ? 8 : 12)) + "px";
+    if (small) heart.style.color = ['#f8e5bd', '#d0a65c', '#ec9da7'][i % 3];
+
+    const angle = Math.random() * Math.PI * 2;
+    const distance = 30 + Math.random() * 72;
+    heart.style.setProperty("--x", Math.cos(angle) * distance + "px");
+    heart.style.setProperty("--y", Math.sin(angle) * distance + "px");
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 1200);
+  }
+}
+
+function revealOnScroll(){
+  const trigger = window.innerHeight * 0.88;
+  $$(".reveal:not(.visible)").forEach(el => {
+    if (el.getBoundingClientRect().top < trigger) el.classList.add("visible");
+  });
+}
+
+function syncMusicButton(){
+  const audio = $("#bgMusic");
+  const btn = $("#musicBtn");
+  btn.classList.toggle("paused", audio.paused);
+  btn.setAttribute("aria-label", audio.paused ? t().playMusic : t().pauseMusic);
+}
+
+function tryStartMusic(){
+  const audio = $("#bgMusic");
+  if (!audio || !audio.paused) return;
+  audio.volume = 1;
+  const promise = audio.play();
+  if (promise && typeof promise.then === "function") {
+    promise.then(syncMusicButton).catch(syncMusicButton);
+  }
+}
+
+
+// A separate canvas sits above each number so countdown updates never reset the scratch.
+function setupScratchCards(){
+  $$('.scratch-cover').forEach(canvas=>{
+    if(canvas.dataset.ready)return;
+    const area=canvas.parentElement;
+    if(!area.clientWidth)return;
+    canvas.dataset.ready='true';
+    const ctx=canvas.getContext('2d',{willReadFrequently:true});
+    if(!ctx){canvas.remove();return;}
+    let width=0,height=0,active=false,last=null,checks=0,revealed=false;
+    function reveal(){
+      if(revealed)return;
+      const bounds=area.getBoundingClientRect();
+      burstHearts(bounds.left+bounds.width/2,bounds.top+bounds.height/2,24,true);
+      revealed=true;canvas.classList.add('revealed');canvas.tabIndex=-1;
+      canvas.setAttribute('aria-hidden','true');canvas.setAttribute('aria-label',t().revealed);
+    }
+    function resize(){
+      if(revealed)return;
+      const w=area.clientWidth,h=area.clientHeight;
+      if(!w||!h||(width===w&&height===h))return;
+      const old=document.createElement('canvas');old.width=canvas.width;old.height=canvas.height;
+      if(width)old.getContext('2d').drawImage(canvas,0,0);
+      const existed=width>0; width=w;height=h;
+      const ratio=Math.min(window.devicePixelRatio||1,2);
+      canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);ctx.setTransform(ratio,0,0,ratio,0,0);
+      ctx.globalCompositeOperation='source-over';
+      if(existed){ctx.drawImage(old,0,0,old.width,old.height,0,0,w,h);return;}
+      paintCover(w,h);
+    }
+    function paintCover(w,h){
+      const fill=ctx.createLinearGradient(0,0,w,h);fill.addColorStop(0,'#e9d6b2');fill.addColorStop(.48,'#c2a578');fill.addColorStop(1,'#f1e2c4');
+      ctx.fillStyle=fill;ctx.fillRect(0,0,w,h);
+      ctx.fillStyle='rgba(255,255,255,.23)';for(let y=2;y<h;y+=6)ctx.fillRect(0,y,w,1);
+      ctx.fillStyle='#5a2025';ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='19px Georgia';ctx.fillText('♥',w/2,h*.35);
+      ctx.font='10px Cairo, sans-serif';ctx.fillText(t().scratchHere,w/2,h*.7);
+    }
+    document.addEventListener('invitationlanguagechange',()=>{
+      if(revealed||!width)return;
+      const mask=document.createElement('canvas');mask.width=canvas.width;mask.height=canvas.height;mask.getContext('2d').drawImage(canvas,0,0);
+      ctx.globalCompositeOperation='source-over';ctx.clearRect(0,0,width,height);paintCover(width,height);
+      ctx.globalCompositeOperation='destination-in';ctx.drawImage(mask,0,0,mask.width,mask.height,0,0,width,height);ctx.globalCompositeOperation='source-over';
+    });
+
+    function erase(point){
+      ctx.globalCompositeOperation='destination-out';ctx.lineCap='round';ctx.lineJoin='round';ctx.lineWidth=30;
+      if(last){ctx.beginPath();ctx.moveTo(last.x,last.y);ctx.lineTo(point.x,point.y);ctx.stroke();}
+      ctx.beginPath();ctx.arc(point.x,point.y,15,0,2*Math.PI);ctx.fill();last=point;
+      if(++checks%5===0)check();
+    }
+    function check(){
+      const pixels=ctx.getImageData(0,0,canvas.width,canvas.height).data;let clear=0,total=0;
+      for(let p=3;p<pixels.length;p+=64){total++;if(pixels[p]<80)clear++;}
+      if(clear/total>.4)reveal();
+    }
+    function point(e){const r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top};}
+    canvas.addEventListener('pointerdown',e=>{if(revealed)return;e.preventDefault();active=true;last=null;canvas.setPointerCapture(e.pointerId);erase(point(e));});
+    canvas.addEventListener('pointermove',e=>{if(active&&!revealed){e.preventDefault();erase(point(e));}});
+    ['pointerup','pointercancel','lostpointercapture'].forEach(type=>canvas.addEventListener(type,()=>{active=false;last=null;check();}));
+    canvas.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();reveal();}});
+    resize();new ResizeObserver(resize).observe(area);
+  });
+}
+
+initializeInvitation();
+</script></body></html>
