@@ -799,20 +799,20 @@ button,input,textarea{font:inherit}
   color:var(--burgundy);
   font-weight:700;
 }
-.marvo-greeting{
+.ZuUz-greeting{
   color:var(--burgundy);
   font-family:var(--font-serif);
   font-weight:700;
   direction:ltr;
 }
-.marvo-socials{
+.ZuUz-socials{
   display:flex;
   align-items:center;
   justify-content:center;
   gap:12px;
   margin:14px auto 10px;
 }
-.marvo-socials a{
+.ZuUz-socials a{
   width:44px;
   height:44px;
   display:flex;
@@ -824,9 +824,9 @@ button,input,textarea{font:inherit}
   box-shadow:0 7px 14px rgba(78,19,24,.18);
   transition:transform .2s ease,box-shadow .2s ease;
 }
-.marvo-socials a:hover{transform:translateY(-2px);box-shadow:0 10px 18px rgba(78,19,24,.24)}
-.marvo-socials svg{width:23px;height:23px;fill:currentColor}
-.marvo-phone{display:inline-block;direction:ltr;font-size:18px}
+.ZuUz-socials a:hover{transform:translateY(-2px);box-shadow:0 10px 18px rgba(78,19,24,.24)}
+.ZuUz-socials svg{width:23px;height:23px;fill:currentColor}
+.ZuUz-phone{display:inline-block;direction:ltr;font-size:18px}
 
 @supports (-webkit-touch-callout:none){
   body{min-height:-webkit-fill-available}
@@ -961,7 +961,7 @@ button,input,textarea{font:inherit}
 .intro-screen{min-height:100svh}
 .music-btn{bottom:calc(18px + env(safe-area-inset-bottom, 0px));-webkit-backdrop-filter:blur(5px)}
 .share-btn{-webkit-backdrop-filter:blur(3px)}
-.marvo-socials a[aria-label="Marvo website"] svg{fill:none}
+.ZuUz-socials a[aria-label="ZuUz website"] svg{fill:none}
 .apple-calendar{margin-inline-start:18px}
 .parents-row>div{min-width:0}
 .parents-row strong{white-space:normal}
@@ -982,9 +982,9 @@ button,input,textarea{font:inherit}
 
 /* Requested bilingual layout, compact brand links, gallery and visible wishes. */
 
-.marvo-socials{gap:9px}
-.marvo-socials a{width:34px;height:34px}
-.marvo-socials svg{width:18px;height:18px}
+.ZuUz-socials{gap:9px}
+.ZuUz-socials a{width:34px;height:34px}
+.ZuUz-socials svg{width:18px;height:18px}
 .memories-card{width:min(640px,100%);margin:auto;padding:32px 16px 26px;border:1px solid rgba(176,142,83,.3);border-radius:22px;background:rgba(255,255,255,.68);box-shadow:var(--shadow-md);text-align:center;overflow:hidden}
 .memories-card h3{color:var(--burgundy);font:400 38px var(--font-script);margin:0 0 14px}
 .memories-card>p{font-size:18px;line-height:1.8;color:var(--muted);margin:0 0 24px}
@@ -1017,7 +1017,7 @@ html[lang="ar"] .intro-names,html[lang="ar"] .hero-names,html[lang="ar"] .couple
 html[lang="ar"] .intro-names span,html[lang="ar"] .hero-names span{letter-spacing:0}
 html[lang="ar"] .hero-names b{line-height:1;margin:0}
 html[lang="ar"] .intro-copy,html[lang="ar"] .eyebrow,html[lang="ar"] .announce{letter-spacing:0}
-html[lang="ar"] .marvo-greeting{direction:rtl}
+html[lang="ar"] .ZuUz-greeting{direction:rtl}
 html[lang="ar"] .parents-row strong{font-size:16px;line-height:1.8}
 html[lang="ar"] .parents-row small{font-size:13px}
 
@@ -1043,7 +1043,7 @@ input,select,textarea{font-size:max(16px,1em)}
 /* Requested corrections: fixed centred canvas, Arabic date and display font. */
 @font-face{
   font-family:"1Lionsys Reqa";
-  src:url("assets/1LionsysReqa-Regular.woff2") format("woff2");
+  src:url("https://github.com/moatazshabara/wedding2/raw/refs/heads/main/1LionsysReqa-Regular.woff2") format("woff2");
   font-style:normal;
   font-weight:400;
   font-display:swap;
@@ -1113,9 +1113,9 @@ html[lang="ar"] .parents-row strong{font-family:var(--font-script);font-weight:4
 }
 
 /* pp5: Arabic typography and the requested additions. */
-@font-face{font-family:Cairo;src:url("assets/Cairo-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:Cairo;src:url("assets/Cairo-Bold.woff2") format("woff2");font-weight:600 900;font-display:swap}
-@font-face{font-family:"Quran Naskh";src:url("assets/NotoNaskhArabic-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Cairo;src:url("https://github.com/moatazshabara/wedding2/raw/refs/heads/main/Cairo-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Cairo;src:url("https://github.com/moatazshabara/wedding2/raw/refs/heads/main/Cairo-Bold.woff2") format("woff2");font-weight:600 900;font-display:swap}
+@font-face{font-family:"Quran Naskh";src:url("https://github.com/moatazshabara/wedding2/raw/refs/heads/main/NotoNaskhArabic-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
 html[lang="ar"]{--font-serif:Cairo,Tahoma,Arial,sans-serif}
 .intro-screen{min-height:100vh;min-height:100svh}
 html[lang="ar"] .wedding-calligraphy{font-family:"1Lionsys Reqa","Quran Naskh",serif;font-weight:400;font-size:clamp(43px,11vw,62px);line-height:1.7;letter-spacing:0;margin:0 auto 18px;white-space:nowrap;position:relative;z-index:2;text-shadow:0 2px 12px rgba(208,166,92,.16)}
@@ -1193,8 +1193,8 @@ html[lang="en"] .intro-copy,html[lang="en"] .eyebrow{letter-spacing:0}
 picture{display:contents}
 
 /* Larger invisible tap areas for the small round controls; their visible size is unchanged. */
-.marvo-socials a,.slider-controls>button{position:relative}
-.marvo-socials a::after{content:"";position:absolute;inset:-4px}
+.ZuUz-socials a,.slider-controls>button{position:relative}
+.ZuUz-socials a::after{content:"";position:absolute;inset:-4px}
 .slider-controls>button::after{content:"";position:absolute;inset:-5px}
 @font-face{font-family:"1Lionsys Reqa";src:url("1LionsysReqa-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Cairo;src:url("Cairo-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
