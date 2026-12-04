@@ -1,15 +1,16 @@
+const IS_WEB = /^https?:$/.test(location.protocol);
 const INVITE = {
- invitationId: '883e949b-93af-4199-9545-da0e8a033e14', slug:'pp5',
- shareUrl:'https://getmarvo.com/invites/pp5/',
- weddingDate:'2027-10-10T20:00:00+03:00',
- locationUrl:'https://maps.app.goo.gl/34GCidiHombPKHAr9'
+ invitationId: '883e949b-93af-4199-9545-da0e8a033e14',
+ shareUrl: IS_WEB ? location.href.split('#')[0].split('?')[0].replace(/index\.html$/, '') : 'https://getmarvo.com/invites/pp5/',
+ weddingDate: '2027-01-14T19:00:00+02:00',
+ calStart: '20270114T170000Z',
+ calEnd: '20270114T200000Z',
+ locationUrl: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('نادي القوات المسلحة رأس البر دمياط'),
+ year: 2027, month: 0, day: 14
 };
-const COPY={
- guestSending:'جارٍ حفظ كلمتكم الجميلة…',guestSuccess:'وصلت رسالتكم وظهرت في دفتر المحبة، شكرًا من القلب ♥',
- guestRequired:'اكتبوا الاسم والرسالة من فضلكم.',guestError:'تعذّر حفظ الرسالة الآن. حاولوا مرة أخرى من فضلكم.',
- noWishesYet:'كونوا أول من يترك لنا ذكرى جميلة ♥',wishesError:'تعذّر تحميل التهاني الآن. حاولوا مرة أخرى لاحقًا.',
+const COPY = {
  copied:'تم نسخ رابط الدعوة!',
- shareText:'يسعدنا دعوتكم لحفل زفاف معتز وإسراء، الأحد ١٠ أكتوبر ٢٠٢٧، الساعة ٨ مساءً. بحضوركم تتم فرحتنا ♥'
+ shareText:'يسعدنا دعوتكم لحفل زفاف معتز وإسراء، الخميس ١٤ يناير ٢٠٢٧، الساعة ٧ مساءً، نادي القوات المسلحة، رأس البر. بحضوركم تتم فرحتنا ♥'
 };
 const $ = sel => document.querySelector(sel);
 const $$ = sel => document.querySelectorAll(sel);
@@ -24,32 +25,31 @@ let isTouching = false;
 let userPausedUntil = 0;
 const t = () => currentLang === 'en' ? ENGLISH_COPY : COPY;
 
-// Keep the original Arabic text nodes so switching back restores the same markup.
+// Arabic text -> English text. Keys must match the Arabic text in index.html exactly.
 const ENGLISH_TEXT = {
  "دعوة زفاف": "Wedding Invitation",
  "معتز": "Moataz",
  "إسراء": "Esraa",
- "١٠ أكتوبر ٢٠٢٧": "10 October 2027",
+ "١٤ يناير ٢٠٢٧": "14 January 2027",
  "نتشرف بدعوتكم لحفل زفافنا": "We would be delighted to have you at our wedding",
  "افتح الدعوة": "Open Invitation",
- "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ": "In the name of Allah, the Most Compassionate, the Most Merciful",
- "﴿وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً﴾": "“And among His signs is that He created for you spouses from among yourselves, so that you may find tranquility in them, and He placed affection and mercy between you.”",
+ "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ": "In the name of Allah, the Most Compassionate, the Most Merciful",
+ "﴿وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً﴾": "“And among His signs is that He created for you spouses from among yourselves, so that you may find tranquility in them, and He placed affection and mercy between you.”",
  "من سورة الروم، الآية ٢١": "Meaning of Surah Ar-Rum, verse 21",
  "احفظوا هذا اليوم": "Save the Date",
  "والد العريس": "Groom’s Father",
  "والد العروسة": "Bride’s Father",
- "الحاج": "Al-Hajj",
  "الأستاذ": "Mr.",
- "محمد أحمد محمد": "Awad Shabara",
- "أحمد محمد أحمد": "Mohamed Elkhodary",
+ "عوض شبارة": "Awad Shabara",
+ "محمد الخضري": "Mohamed Elkhodary",
  "بكل الحب والفرح ندعوكم": "With love and joy, we invite you",
  "لمشاركتنا حفل زفافنا": "to celebrate our wedding",
  "حفل الزفاف": "Wedding Celebration",
  "نسعد بحضوركم ومشاركتكم فرحتنا": "Your presence will make our joy complete",
- "الأحد": "Sunday",
- "٨ مساءً": "8 PM",
- "١٠": "10",
- "أكتوبر": "October",
+ "الخميس": "Thursday",
+ "٧ مساءً": "7 PM",
+ "١٤": "14",
+ "يناير": "January",
  "٢٠٢٧": "2027",
  "العد التنازلي لحفل الزفاف": "Counting Down to Our Wedding",
  "خربشوا المربعات… واكتشفوا فاضل قد إيه على أجمل ليلة لينا ♥": "Scratch the squares… see how soon our beautiful night begins ♥",
@@ -57,23 +57,16 @@ const ENGLISH_TEXT = {
  "ساعة": "Hours",
  "دقيقة": "Minutes",
  "ثانية": "Seconds",
- "أكتوبر ٢٠٢٧": "October 2027",
+ "يناير ٢٠٢٧": "January 2027",
  "أضف إلى التقويم": "Add to Calendar",
  "تقويم آبل": "Apple Calendar",
  "مكان حفل الزفاف": "Wedding Venue",
- "الأحد ١٠ أكتوبر ٢٠٢٧ · الساعة ٨ مساءً": "Sunday, 10 October 2027 · 8 PM",
+ "نادي القوات المسلحة — قاعة Marry me": "Armed Forces Club — “Marry Me” Hall",
+ "رأس البر، دمياط": "Ras El Bar, Damietta",
+ "الخميس ١٤ يناير ٢٠٢٧ · الساعة ٧ مساءً": "Thursday, 14 January 2027 · 7 PM",
  "افتح اللوكيشن": "Open Location",
  "وياك يحلو العمر": "Life Is Sweeter with You",
  "في كل صورة حكاية حب، وأجمل حكاياتنا لسه هتبدأ بوجودكم معانا.": "Every photo tells a love story. With you beside us, our most beautiful chapter is about to begin.",
- "وجودكم أجمل هدية، وكلماتكم ذكرى نحتفظ بها في أول صفحات حكايتنا.": "Your presence is our greatest gift; your words will be a treasured memory as our story begins.",
- "اسمك الكريم": "Your name",
- "الاسم": "Name",
- "رسالتك": "Your message",
- "اكتبوا لنا كلمة من القلب…": "Leave us a heartfelt message…",
- "إرسال التهنئة": "Send Your Wishes",
- "دفتر المحبة": "Our Guestbook",
- "اكتبوا لنا كلمة من القلب، لتبقى ذكرى جميلة في بداية حكايتنا.": "Leave a heartfelt message for us to treasure as we begin our life together.",
- "عرض المزيد": "Show More",
  "شاركوا فرحتنا": "Share Our Joy",
  "مشاركة الدعوة": "Share the Invitation",
  "شاركوها مع الأهل والأصحاب": "Share with family and friends",
@@ -83,25 +76,24 @@ const ENGLISH_TEXT = {
  "صور معتز وإسراء": "Photos of Moataz & Esraa",
  "الصورة السابقة": "Previous photo",
  "الصورة التالية": "Next photo",
- "موقع حفل الزفاف — القاعة الملكية": "Wedding venue — القاعة الملكية",
+ "موقع حفل الزفاف — نادي القوات المسلحة": "Wedding venue — Armed Forces Club",
  "من حكاية معتز وإسراء — 1": "Moataz & Esraa’s story — 1",
  "من حكاية معتز وإسراء — 2": "Moataz & Esraa’s story — 2",
  "من حكاية معتز وإسراء — 3": "Moataz & Esraa’s story — 3",
  "من حكاية معتز وإسراء — 4": "Moataz & Esraa’s story — 4"
 };
 const ENGLISH_COPY = {
- guestSending:'Saving your heartfelt message…',guestSuccess:'Your message is now in our guestbook. Thank you from the heart ♥',
- guestRequired:'Please enter your name and message.',guestError:'Your message could not be saved. Please try again.',
- noWishesYet:'Be the first to leave us a beautiful memory ♥',wishesError:'Wishes could not be loaded. Please try again later.',
- copied:'Invitation link copied!',shareText:'Join us for the wedding of Moataz & Esraa on Sunday, 10 October 2027, at 8 PM. Your presence will make our joy complete ♥',
+ copied:'Invitation link copied!',shareText:'Join us for the wedding of Moataz & Esraa on Thursday, 14 January 2027, at 7 PM, Armed Forces Club, Ras El Bar. Your presence will make our joy complete ♥',
  scratchHere:'Scratch here',revealed:'Number revealed',scratchLabels:['Reveal days by scratching or pressing Enter','Reveal hours by scratching or pressing Enter','Reveal minutes by scratching or pressing Enter','Reveal seconds by scratching or pressing Enter'],
  playMusic:'Play music',pauseMusic:'Pause music',playSlides:'Play slideshow',pauseSlides:'Pause slideshow',photo:'Photo',
- calendarTitle:'Moataz & Esraa’s Wedding',calendarDetails:'Sunday, 10 October 2027, at 8 PM, Cairo time.'
+ calendarTitle:'Moataz & Esraa’s Wedding',calendarDetails:'Thursday, 14 January 2027, at 7 PM, Cairo time.',
+ calendarLocation:'Armed Forces Club, “Marry Me” Hall, Ras El Bar, Damietta'
 };
 Object.assign(COPY,{
  scratchHere:'اخربش هنا',revealed:'تم كشف الرقم',scratchLabels:['اكشف عدد يوم بالخربشة أو الضغط على Enter','اكشف عدد ساعة بالخربشة أو الضغط على Enter','اكشف عدد دقيقة بالخربشة أو الضغط على Enter','اكشف عدد ثانية بالخربشة أو الضغط على Enter'],
  playMusic:'تشغيل الموسيقى',pauseMusic:'إيقاف الموسيقى',playSlides:'تشغيل الصور',pauseSlides:'إيقاف الصور',photo:'صورة',
- calendarTitle:'حفل زفاف معتز وإسراء',calendarDetails:'الأحد ١٠ أكتوبر ٢٠٢٧، الساعة ٨ مساءً بتوقيت القاهرة.'
+ calendarTitle:'حفل زفاف معتز وإسراء',calendarDetails:'الخميس ١٤ يناير ٢٠٢٧، الساعة ٧ مساءً بتوقيت القاهرة.',
+ calendarLocation:'نادي القوات المسلحة، قاعة Marry me، رأس البر، دمياط'
 });
 const languageTextNodes=[],languageAttributes=[];
 function captureLanguageContent(){
@@ -113,7 +105,7 @@ function captureLanguageContent(){
  document.querySelectorAll('[placeholder],[aria-label],[alt],[title]').forEach(element=>{
   ['placeholder','aria-label','alt','title'].forEach(attribute=>{
    const arabic=element.getAttribute(attribute);
-   if(Object.prototype.hasOwnProperty.call(ENGLISH_TEXT,arabic))languageAttributes.push({element,attribute,arabic});
+   if(arabic&&Object.prototype.hasOwnProperty.call(ENGLISH_TEXT,arabic))languageAttributes.push({element,attribute,arabic});
   });
  });
 }
@@ -129,13 +121,10 @@ function applyLanguage(language){
  $('#slidePlay').setAttribute('aria-label',slidePaused?t().playSlides:t().pauseSlides);
  [...$('#slideDots').children].forEach((el,i)=>el.setAttribute('aria-label',`${t().photo} ${i+1}`));
  $$('.scratch-cover').forEach((el,i)=>el.setAttribute('aria-label',el.classList.contains('revealed')?t().revealed:t().scratchLabels[i]));
- const status=$('#guestStatus');if(status.dataset.state)status.textContent=t()[status.dataset.state];
  if($('#shareStatus').textContent)$('#shareStatus').textContent=t().copied;
- renderWishes();
  document.dispatchEvent(new Event('invitationlanguagechange'));
  pauseAutoScroll();
 }
-
 
 function stopAutoScroll(){
   if (autoScrollFrame !== null) cancelAnimationFrame(autoScrollFrame);
@@ -145,7 +134,6 @@ function stopAutoScroll(){
 function formHasFocus(){return document.activeElement && /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName);}
 function startAutoScroll(){
   stopAutoScroll();
-  // Respect the phone's Reduce Motion setting, like the other Marvo templates.
   if (!opened || formHasFocus() || isTouching || document.hidden || performance.now() < userPausedUntil || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   document.documentElement.style.scrollBehavior = 'auto';
   scrollPosition = window.scrollY;
@@ -173,11 +161,13 @@ function buildCalendar(){
   const grid=$('#calendarGrid');grid.replaceChildren();
   const days=currentLang==='ar'?['ن','ث','ر','خ','ج','س','ح']:['Mo','Tu','We','Th','Fr','Sa','Su'];
   days.forEach(v=>{const d=document.createElement('div');d.className='weekday';d.textContent=v;grid.append(d);});
-  const blanks=(new Date(Date.UTC(2027,9,1)).getUTCDay()+6)%7;
+  const first=new Date(Date.UTC(INVITE.year,INVITE.month,1));
+  const blanks=(first.getUTCDay()+6)%7;
+  const total=new Date(Date.UTC(INVITE.year,INVITE.month+1,0)).getUTCDate();
   for(let i=0;i<blanks;i++)grid.append(document.createElement('div'));
-  for(let n=1;n<=31;n++){
+  for(let n=1;n<=total;n++){
     const d=document.createElement('div');d.textContent=n.toLocaleString(currentLang==='ar'?'ar-EG':'en-US');
-    if(n===10)d.className='selected';grid.append(d);
+    if(n===INVITE.day)d.className='selected';grid.append(d);
   }
 }
 function updateCountdown(){
@@ -197,23 +187,34 @@ function openInvitation(trigger){
   userPausedUntil=0;startAutoScroll();
 }
 function toggleMusic(){const a=$('#bgMusic');if(a.paused)a.play().then(syncMusicButton).catch(syncMusicButton);else {a.pause();syncMusicButton();}}
+function icsDataUri(){
+  const esc=s=>String(s).replace(/[\\;,]/g,'\\$&').replace(/\n/g,'\\n');
+  const stamp=new Date().toISOString().replace(/[-:]|\.\d{3}/g,'');
+  const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Wedding Invitation//EN','BEGIN:VEVENT',
+    'UID:'+INVITE.invitationId+'@wedding','DTSTAMP:'+stamp,'DTSTART:'+INVITE.calStart,'DTEND:'+INVITE.calEnd,
+    'SUMMARY:'+esc(t().calendarTitle),'DESCRIPTION:'+esc(t().calendarDetails+'\n'+INVITE.locationUrl+'\n'+INVITE.shareUrl),
+    'LOCATION:'+esc(t().calendarLocation),'END:VEVENT','END:VCALENDAR'];
+  return 'data:text/calendar;charset=utf-8,'+encodeURIComponent(lines.join('\r\n'));
+}
 function setupCalendar(){
   const google='https://www.google.com/calendar/render?'+new URLSearchParams({
-    action:'TEMPLATE',text:t().calendarTitle,dates:'20271010T170000Z/20271010T180000Z',
+    action:'TEMPLATE',text:t().calendarTitle,dates:INVITE.calStart+'/'+INVITE.calEnd,
     details:t().calendarDetails+'\n'+INVITE.locationUrl+'\n'+INVITE.shareUrl,
-    location:'القاعة الملكية',ctz:'Africa/Cairo'
+    location:t().calendarLocation,ctz:'Africa/Cairo'
   });
   const apple=/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent);
-  const ics=currentLang==='en'?'pp5-wedding-en.ics':'pp5-wedding.ics';
-  $('#calendarBtn').href=apple?ics:google;
-  $('.apple-calendar').href=ics;
-  if(!apple){$('#calendarBtn').target='_blank';$('#calendarBtn').rel='noopener noreferrer';}
+  const ics=icsDataUri();
+  const main=$('#calendarBtn'),appleBtn=$('.apple-calendar');
+  appleBtn.href=ics;appleBtn.setAttribute('download','wedding.ics');
+  if(apple){main.href=ics;main.setAttribute('download','wedding.ics');main.removeAttribute('target');}
+  else{main.href=google;main.removeAttribute('download');main.target='_blank';main.rel='noopener noreferrer';}
 }
 function updateShareLinks(){
   const u=INVITE.shareUrl;
   $('#whatsappShare').href='https://wa.me/?text='+encodeURIComponent(t().shareText+'\n'+u);
   $('#facebookShare').href='https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(u);
   $('#telegramShare').href='https://t.me/share/url?url='+encodeURIComponent(u)+'&text='+encodeURIComponent(t().shareText);
+  $('#locationBtn').href=INVITE.locationUrl;$('#viewMapsBtn').href=INVITE.locationUrl;
 }
 async function copyInvite(){
   try{await navigator.clipboard.writeText(INVITE.shareUrl);}
@@ -244,55 +245,6 @@ function setupGallery(){
   showSlide(0);
 }
 
-let wishes=[],wishesLoaded=false,wishesFailed=false,wishesLimit=20;
-const GUESTBOOK_URL=new URL('guestbook.php',document.currentScript.src);
-let pendingSubmission=null;
-async function localGuestbook(options={}){
-  const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),15000);
-  try{
-    const response=await fetch(GUESTBOOK_URL,{cache:'no-store',...options,signal:controller.signal});
-    if(!response.ok || !(response.headers.get('Content-Type')||'').includes('application/json'))throw new Error('Guestbook unavailable');
-    const result=await response.json();
-    if(result.invitation_id!==INVITE.invitationId || !Array.isArray(result.entries))throw new Error('Invalid guestbook');
-    return result.entries;
-  }finally{clearTimeout(timer);}
-}
-function renderWishes(){
-  const list=$('#guestList');list.replaceChildren();
-  wishes.forEach(w=>{
-    const item=document.createElement('article');item.className='wish-item';
-    const name=document.createElement('strong');name.dir='auto';name.textContent=w.guest_name;
-    const message=document.createElement('p');message.dir='auto';message.textContent=w.message;
-    item.append(name,message);list.append(item);
-  });
-  $('#guestListStatus').textContent=wishesFailed?t().wishesError:wishesLoaded&&!wishes.length?t().noWishesYet:'';
-  $('#loadMoreWishes').hidden=wishes.length<wishesLimit;
-}
-async function loadWishes(){
-  $('#guestList').setAttribute('aria-busy','true');
-  try{
-    const data=await localGuestbook();
-    wishes=data.slice(0,wishesLimit);
-    wishesFailed=false;wishesLoaded=true;
-  }catch(_){wishesFailed=true;}
-  finally{$('#guestList').setAttribute('aria-busy','false');renderWishes();}
-}
-function setGuestStatus(key){$('#guestStatus').dataset.state=key;$('#guestStatus').textContent=t()[key];}
-async function submitWish(e){
-  e.preventDefault();pauseAutoScroll();
-  const form=e.currentTarget,name=$('#guestName').value.trim(),message=$('#guestMessage').value.trim();
-  if(!name||!message){setGuestStatus('guestRequired');return;}
-  const button=form.querySelector('button[type="submit"]');button.disabled=true;setGuestStatus('guestSending');
-  try{
-    const signature=JSON.stringify([name,message]);
-    if(!pendingSubmission||pendingSubmission.signature!==signature)pendingSubmission={signature,id:window.crypto?.randomUUID?crypto.randomUUID():`${Date.now()}-${Math.random().toString(36).slice(2)}`};
-    const entries=await localGuestbook({method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,message,submission_id:pendingSubmission.id,invitation_id:INVITE.invitationId})});
-    form.reset();setGuestStatus('guestSuccess');
-    wishes=entries.slice(0,wishesLimit);wishesFailed=false;wishesLoaded=true;pendingSubmission=null;renderWishes();
-    const box=$('#guestList');box.scrollTop=0;
-  }catch(_){setGuestStatus('guestError');}
-  finally{button.disabled=false;pauseAutoScroll();}
-}
 function initializeInvitation(){
   captureLanguageContent();
   $('#languageBtn').onclick=()=>applyLanguage(currentLang==='ar'?'en':'ar');
@@ -300,8 +252,6 @@ function initializeInvitation(){
   $('#openBtn').onclick=e=>openInvitation(e.currentTarget);
   $('#musicBtn').onclick=toggleMusic;
   $('#copyShare').onclick=copyInvite;
-  $('#guestForm').addEventListener('submit',submitWish);
-  $('#loadMoreWishes').onclick=()=>{wishesLimit+=20;loadWishes();};
   ['wheel','keydown'].forEach(evt=>window.addEventListener(evt,pauseAutoScroll,{passive:true}));
   window.addEventListener('pointerdown',()=>{isTouching=true;pauseAutoScroll();},{passive:true});
   window.addEventListener('pointercancel',()=>{isTouching=false;pauseAutoScroll();},{passive:true});
@@ -314,9 +264,10 @@ function initializeInvitation(){
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stopAutoScroll();else pauseAutoScroll();scheduleSlides();});
   function firstGesture(e){if(e.target.closest('#musicBtn'))return;tryStartMusic();['pointerdown','touchstart','keydown'].forEach(evt=>document.removeEventListener(evt,firstGesture,true));}
   ['pointerdown','touchstart','keydown'].forEach(evt=>document.addEventListener(evt,firstGesture,{capture:true,passive:true}));
-  buildCalendar();updateCountdown();updateShareLinks();setupCalendar();setupGallery();setupScratchCards();loadWishes();
+  setupGallery();
   applyLanguage('ar');
-  setInterval(updateCountdown,1000);setInterval(()=>{if(!document.hidden)loadWishes();},45000);startHearts();revealOnScroll();tryStartMusic();
+  setupScratchCards();
+  setInterval(updateCountdown,1000);startHearts();revealOnScroll();tryStartMusic();
 }
 
 function createFallingHeart(){
@@ -335,14 +286,12 @@ function createFallingHeart(){
   $("#heartsLayer").appendChild(heart);
   setTimeout(() => heart.remove(), duration * 1000 + 100);
 }
-
 function startHearts(){
   if (!heartInterval) {
     for (let i = 0; i < 4; i++) createFallingHeart();
     heartInterval = setInterval(createFallingHeart, 700);
   }
 }
-
 function burstHearts(x, y, count = 16, small = false){
   for (let i = 0; i < count; i++) {
     const heart = document.createElement("div");
@@ -353,7 +302,6 @@ function burstHearts(x, y, count = 16, small = false){
     heart.setAttribute("aria-hidden", "true");
     heart.style.fontSize = ((small ? 8 : 13) + Math.random() * (small ? 8 : 12)) + "px";
     if (small) heart.style.color = ['#f8e5bd', '#d0a65c', '#ec9da7'][i % 3];
-
     const angle = Math.random() * Math.PI * 2;
     const distance = 30 + Math.random() * 72;
     heart.style.setProperty("--x", Math.cos(angle) * distance + "px");
@@ -362,21 +310,18 @@ function burstHearts(x, y, count = 16, small = false){
     setTimeout(() => heart.remove(), 1200);
   }
 }
-
 function revealOnScroll(){
   const trigger = window.innerHeight * 0.88;
   $$(".reveal:not(.visible)").forEach(el => {
     if (el.getBoundingClientRect().top < trigger) el.classList.add("visible");
   });
 }
-
 function syncMusicButton(){
   const audio = $("#bgMusic");
   const btn = $("#musicBtn");
   btn.classList.toggle("paused", audio.paused);
   btn.setAttribute("aria-label", audio.paused ? t().playMusic : t().pauseMusic);
 }
-
 function tryStartMusic(){
   const audio = $("#bgMusic");
   if (!audio || !audio.paused) return;
@@ -386,7 +331,6 @@ function tryStartMusic(){
     promise.then(syncMusicButton).catch(syncMusicButton);
   }
 }
-
 
 // A separate canvas sits above each number so countdown updates never reset the scratch.
 function setupScratchCards(){
@@ -431,7 +375,6 @@ function setupScratchCards(){
       ctx.globalCompositeOperation='source-over';ctx.clearRect(0,0,width,height);paintCover(width,height);
       ctx.globalCompositeOperation='destination-in';ctx.drawImage(mask,0,0,mask.width,mask.height,0,0,width,height);ctx.globalCompositeOperation='source-over';
     });
-
     function erase(point){
       ctx.globalCompositeOperation='destination-out';ctx.lineCap='round';ctx.lineJoin='round';ctx.lineWidth=30;
       if(last){ctx.beginPath();ctx.moveTo(last.x,last.y);ctx.lineTo(point.x,point.y);ctx.stroke();}
@@ -446,7 +389,7 @@ function setupScratchCards(){
     function point(e){const r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top};}
     canvas.addEventListener('pointerdown',e=>{if(revealed)return;e.preventDefault();active=true;last=null;canvas.setPointerCapture(e.pointerId);erase(point(e));});
     canvas.addEventListener('pointermove',e=>{if(active&&!revealed){e.preventDefault();erase(point(e));}});
-    ['pointerup','pointercancel','lostpointercapture'].forEach(type=>canvas.addEventListener(type,()=>{active=false;last=null;check();}));
+    ['pointerup','pointercancel','lostpointercapture'].forEach(type=>canvas.addEventListener(type,()=>{active=false;last=null;if(!revealed)check();}));
     canvas.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();reveal();}});
     resize();new ResizeObserver(resize).observe(area);
   });
