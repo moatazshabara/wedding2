@@ -1,7 +1,7 @@
 const IS_WEB = /^https?:$/.test(location.protocol);
 const INVITE = {
  invitationId: '883e949b-93af-4199-9545-da0e8a033e14',
- shareUrl: IS_WEB ? location.href.split('#')[0].split('?')[0].replace(/index\.html$/, '') : 'https://getmarvo.com/invites/pp5/',
+ shareUrl: IS_WEB ? location.href.split('#')[0].split('?')[0].replace(/index\.html$/, '') : 'https://moatazshabara.github.io/wedding2/',
  weddingDate: '2027-01-14T19:00:00+02:00',
  calStart: '20270114T170000Z',
  calEnd: '20270114T200000Z',
@@ -71,7 +71,7 @@ const ENGLISH_TEXT = {
  "مشاركة الدعوة": "Share the Invitation",
  "شاركوها مع الأهل والأصحاب": "Share with family and friends",
  "نسخ الرابط": "Copy Link",
- "مارفو تهنئ العروسين — لتصميم دعوتك تواصل معنا": "Marvo wishes the couple a lifetime of happiness — Contact us for your invitation",
+ "زوز يهنئ العروسين — لتصميم دعوتك تواصل معنا": "ZuUz wishes the couple a lifetime of happiness — Contact us for your invitation",
  "معتز وإسراء": "Moataz & Esraa",
  "صور معتز وإسراء": "Photos of Moataz & Esraa",
  "الصورة السابقة": "Previous photo",
