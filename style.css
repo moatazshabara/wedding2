@@ -1196,3 +1196,10 @@ picture{display:contents}
 .marvo-socials a,.slider-controls>button{position:relative}
 .marvo-socials a::after{content:"";position:absolute;inset:-4px}
 .slider-controls>button::after{content:"";position:absolute;inset:-5px}
+@font-face{font-family:"1Lionsys Reqa";src:url("1LionsysReqa-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Cairo;src:url("Cairo-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Cairo;src:url("Cairo-Bold.woff2") format("woff2");font-weight:600 900;font-display:swap}
+@font-face{font-family:"Quran Naskh";src:url("NotoNaskhArabic-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+.intro-card,.shell{background-image:url("paper-texture.jpg")}
+.paper-red-card:before,.share-card:before{background-image:url("paper-texture.jpg")}
+.shell:before{background-image:url("classic-building.png"),url("classic-building.png")}
