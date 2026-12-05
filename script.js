@@ -1,7 +1,7 @@
 const IS_WEB = /^https?:$/.test(location.protocol);
 const INVITE = {
  invitationId: '883e949b-93af-4199-9545-da0e8a033e14',
- shareUrl: IS_WEB ? location.href.split('#')[0].split('?')[0].replace(/index\.html$/, '') : 'https://moatazshabara.github.io/wedding2/',
+ shareUrl: IS_WEB ? location.href.split('#')[0].split('?')[0].replace(/index\.html$/, '') : 'https://moataz-esraa.runasp.net/',
  weddingDate: '2027-01-14T19:00:00+02:00',
  calStart: '20270114T170000Z',
  calEnd: '20270114T200000Z',
