@@ -71,7 +71,6 @@ const ENGLISH_TEXT = {
  "مشاركة الدعوة": "Share the Invitation",
  "شاركوها مع الأهل والأصحاب": "Share with family and friends",
  "نسخ الرابط": "Copy Link",
- "✨ لعمل دعوة رقمية فاخرة مماثلة لفرحك ✨": "Moataz wishes the couple a lifetime of happiness — Contact us for your invitation",
  "معتز وإسراء": "Moataz & Esraa",
  "صور معتز وإسراء": "Photos of Moataz & Esraa",
  "الصورة السابقة": "Previous photo",
