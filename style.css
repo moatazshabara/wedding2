@@ -1203,3 +1203,59 @@ picture{display:contents}
 .intro-card,.shell{background-image:url("paper-texture.jpg")}
 .paper-red-card:before,.share-card:before{background-image:url("paper-texture.jpg")}
 .shell:before{background-image:url("classic-building.png"),url("classic-building.png")}
+
+/* ===== footer: digital invitation promo (مضاف في آخر الملف) ===== */
+.lang-en{display:none}
+html[lang="en"] .lang-ar{display:none}
+html[lang="en"] .lang-en{display:inline}
+
+.brand{
+  position:relative; z-index:2; isolation:isolate; overflow:hidden;
+  margin-top:24px; padding:52px 24px 46px;
+  text-align:center; color:#f7eee5;
+  background-color:var(--burgundy);
+  background-size:cover; background-position:center;
+  box-shadow:inset 0 1px 0 rgba(208,166,92,.35);
+}
+.brand::before{
+  content:""; position:absolute; inset:0; z-index:0; pointer-events:none;
+  background:linear-gradient(180deg, rgba(78,19,24,.84) 0%, rgba(59,15,20,.94) 100%);
+}
+.brand>:not(.glass){position:relative; z-index:2}
+.brand .glass{position:absolute; inset:0; z-index:1; overflow:hidden; pointer-events:none}
+.brand .beam{
+  position:absolute; top:0; left:-60%; width:40%; height:100%;
+  background:linear-gradient(105deg, transparent 0%, rgba(255,255,255,.04) 35%, rgba(255,235,210,.22) 50%, rgba(255,255,255,.04) 65%, transparent 100%);
+  transform:skewX(-22deg);
+  animation:brandBeam 6s ease-in-out infinite;
+}
+@keyframes brandBeam{0%{left:-60%}55%,100%{left:130%}}
+.brand-logo{
+  display:block; width:92px; max-width:40%; height:auto;
+  margin:0 auto 14px;
+  filter:drop-shadow(0 6px 12px rgba(0,0,0,.28));
+}
+.brand p{
+  margin:0 auto 22px; max-width:440px;
+  font-family:var(--font-serif);
+  font-size:22px; font-weight:700; line-height:1.7;
+  color:#f3e3d2;
+}
+.brand .btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:10px;
+  padding:12px 28px; border-radius:999px;
+  background:linear-gradient(180deg, #fbf4e8, #f3e6d2);
+  color:var(--burgundy);
+  border:1px solid rgba(208,166,92,.7);
+  box-shadow:0 10px 20px rgba(0,0,0,.25);
+  font-family:var(--font-serif); font-size:19px; font-weight:700;
+  transition:transform .22s ease, box-shadow .22s ease;
+}
+.brand .btn:hover{transform:translateY(-3px); box-shadow:0 14px 24px rgba(0,0,0,.32)}
+.brand .btn svg{flex:none}
+@media (max-width:520px){
+  .brand{padding:40px 18px 36px}
+  .brand p{font-size:19px}
+  .brand .btn{font-size:17px; padding:11px 22px}
+}
+@media (prefers-reduced-motion:reduce){.brand .beam{animation:none}}
